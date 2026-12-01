@@ -536,6 +536,7 @@
     }
 
     .project-card-thumb {
+      position: relative;
       aspect-ratio: 16 / 9;
       background-color: var(--bg-tinted);
       border-bottom: 1px solid var(--border-subtle);
@@ -548,6 +549,26 @@
       color: var(--text-tertiary);
       font-size: 0.85rem;
       font-weight: 500;
+      overflow: hidden;
+    }
+
+    .project-card-thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .project-card-thumb svg {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .project-card:hover .project-card-thumb svg {
+      transform: scale(1.03);
     }
 
     .project-card-body {
@@ -1280,42 +1301,76 @@
           or delete any card you don't need yet.
         -->
         <div class="projects-secondary-grid">
-          <!-- EDIT: Project 02 -->
+          <!-- Project 02: Mylo -->
           <article class="project-card">
             <div class="project-card-thumb">
-              <span>Project 02 Preview Image</span>
+              <!-- EDIT: Replace with Mylo cover image (uncomment <img> and remove <svg> below) -->
+              <!-- <img src="images/mylo-cover.png" alt="Mylo project preview" /> -->
+              <svg viewBox="0 0 280 158" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Mylo neuroplasticity UI preview">
+                <rect x="6" y="6" width="268" height="146" rx="12" fill="#FFFFFF" stroke="#E3E7E1" stroke-width="1.5"/>
+                <!-- Neural pathway nodes -->
+                <path d="M52 104 C82 54, 124 116, 158 64 C182 28, 212 86, 232 58" stroke="#687B6C" stroke-width="2.25" stroke-linecap="round" fill="none"/>
+                <circle cx="52" cy="104" r="6" fill="#E8EEE9" stroke="#687B6C" stroke-width="2"/>
+                <circle cx="105" cy="84" r="5" fill="#687B6C"/>
+                <circle cx="158" cy="64" r="6.5" fill="#E8EEE9" stroke="#687B6C" stroke-width="2"/>
+                <circle cx="232" cy="58" r="5.5" fill="#687B6C"/>
+                <!-- Habit loop pill cards -->
+                <rect x="26" y="122" width="68" height="14" rx="7" fill="#E8EEE9"/>
+                <rect x="104" y="122" width="84" height="14" rx="7" fill="#F1F4F0"/>
+                <rect x="198" y="122" width="56" height="14" rx="7" fill="#E8EEE9"/>
+              </svg>
             </div>
             <div class="project-card-body">
               <ul class="tag-row">
-                <li class="tag-pill">Coming Soon</li>
-                <li class="tag-pill tag-pill-neutral">Editable Template</li>
+                <li class="tag-pill">2026 Figma Design-a-thon</li>
+                <li class="tag-pill">Product Design</li>
+                <li class="tag-pill tag-pill-neutral">Neuroplasticity</li>
               </ul>
-              <h3 class="project-card-title">Project 02 — Coming Soon</h3>
+              <h3 class="project-card-title">Mylo</h3>
               <p class="project-card-desc">
-                Editable placeholder card for your next UX case study or product design project. Replace the title, summary, and link when ready.
+                Created during the 2026 Figma Design-a-thon, Mylo is an interactive experience designed to teach people how to maximize their neuroplasticity through approachable, science-backed habits and learning loops.
               </p>
               <div class="project-card-footer">
-                <span>In Progress</span>
+                <!-- EDIT: Replace href below with your Mylo Figma file URL -->
+                <a href="https://www.figma.com/file/YOUR-MYLO-LINK" target="_blank" rel="noopener noreferrer">View Figma File ↗</a>
               </div>
             </div>
           </article>
 
-          <!-- EDIT: Project 03 -->
+          <!-- Project 03: Footprint -->
           <article class="project-card">
             <div class="project-card-thumb">
-              <span>Project 03 Preview Image</span>
+              <!-- EDIT: Replace with Footprint cover image (uncomment <img> and remove <svg> below) -->
+              <!-- <img src="images/footprint-cover.png" alt="Footprint climate tracker preview" /> -->
+              <svg viewBox="0 0 280 158" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Footprint climate tracker UI preview">
+                <rect x="6" y="6" width="268" height="146" rx="12" fill="#FFFFFF" stroke="#E3E7E1" stroke-width="1.5"/>
+                <!-- Progress ring -->
+                <circle cx="72" cy="79" r="34" stroke="#E8EEE9" stroke-width="8"/>
+                <path d="M72 45 A34 34 0 1 1 42 95" stroke="#687B6C" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="72" cy="79" r="12" fill="#F1F4F0"/>
+                <!-- Carbon metrics bars -->
+                <rect x="130" y="42" width="64" height="8" rx="4" fill="#687B6C"/>
+                <rect x="130" y="62" width="118" height="10" rx="5" fill="#F1F4F0"/>
+                <rect x="130" y="62" width="82" height="10" rx="5" fill="#687B6C"/>
+                <rect x="130" y="84" width="118" height="10" rx="5" fill="#F1F4F0"/>
+                <rect x="130" y="84" width="56" height="10" rx="5" fill="#9EB0A2"/>
+                <rect x="130" y="106" width="118" height="10" rx="5" fill="#F1F4F0"/>
+                <rect x="130" y="106" width="96" height="10" rx="5" fill="#CDD4CA"/>
+              </svg>
             </div>
             <div class="project-card-body">
               <ul class="tag-row">
-                <li class="tag-pill">Web Design</li>
-                <li class="tag-pill tag-pill-neutral">HTML / CSS</li>
+                <li class="tag-pill">Climate Tracker</li>
+                <li class="tag-pill">UX/UI Design</li>
+                <li class="tag-pill tag-pill-neutral">Sustainability</li>
               </ul>
-              <h3 class="project-card-title">Project 03 — COGS 3 Web Project</h3>
+              <h3 class="project-card-title">Footprint</h3>
               <p class="project-card-desc">
-                Front-end web development work built with semantic HTML, CSS, and JavaScript. Update this description and link to your live GitHub Pages demo.
+                A climate tracker built to help users understand, monitor, and lower their everyday environmental footprint through intuitive data visualization and actionable daily goals.
               </p>
               <div class="project-card-footer">
-                <a href="https://github.com/isabelllewu" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+                <!-- EDIT: Replace href below with your Footprint Figma file URL -->
+                <a href="https://www.figma.com/file/YOUR-FOOTPRINT-LINK" target="_blank" rel="noopener noreferrer">View Figma File ↗</a>
               </div>
             </div>
           </article>
