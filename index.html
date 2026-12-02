@@ -1,1769 +1,372 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Isabelle Wu</title>
+  <link rel="icon" type="image/png" href="files/logo.png">
 
-  <!-- EDIT: Update page title and description for browser tabs & search engines -->
-  <title>Isabelle Wu — Product Designer</title>
-  <meta name="description" content="Product design portfolio of Isabelle Wu, featuring the Visual SD case study, selected projects, and background." />
+  <!-- Bootstrap CSS & JS -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct" crossorigin="anonymous"></script>
 
-  <!-- Google Fonts: Inter ONLY (Weights 300–700, zero serif fonts) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 
   <style>
-    /* ==========================================================================
-       1. DESIGN TOKENS & MUTED SAGE PALETTE
-       EDIT: Tweak any color here to update the entire portfolio instantly.
-       ========================================================================== */
+    /* ════════════════════════════════
+       DESIGN TOKENS
+    ════════════════════════════════ */
     :root {
-      /* Surfaces */
-      --bg-page: #FAFBF9;           /* Warm crisp off-white */
-      --bg-card: #FFFFFF;           /* Pure white cards */
-      --bg-tinted: #F1F4F0;         /* Soft sage mist */
+      --bg:           #111213;
+      --surface:      #181a1b;
+      --card:         #1e2022;
+      --border:       #2a2d30;
+      --border-hover: #3d4145;
 
-      /* Borders */
-      --border-subtle: #E3E7E1;
-      --border-strong: #CDD4CA;
+      --text:         #c8cdd2;
+      --text-dim:     #6b7278;
+      --white:        #eef0f2;
 
-      /* Muted Sage / Eucalyptus Green Accent */
-      --accent: #687B6C;            /* Primary muted sage */
-      --accent-hover: #536457;      /* Darker muted sage for hover */
-      --accent-tag-bg: #E8EEE9;     /* Soft sage pill background */
-      --accent-tag-text: #435347;   /* Deep muted sage pill text */
+      --accent:       #9db4c0;
+      --accent-dim:   rgba(157,180,192,0.12);
+      --accent-glow:  rgba(157,180,192,0.06);
 
-      /* Typography Colors */
-      --text-primary: #1C1F1D;      /* Rich neutral charcoal */
-      --text-secondary: #5C635E;    /* Muted neutral gray */
-      --text-tertiary: #848C86;     /* Subtle caption gray */
+      --purple:       #a259ff;
+      --purple-light: rgba(162,89,255,0.12);
 
-      /* Font Family — Inter Only */
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-
-      /* Layout & Radii */
-      --max-width: 1040px;
-      --nav-height: 72px;
-      --radius-sm: 10px;
-      --radius-md: 14px;
-      --radius-lg: 16px;
-      --radius-pill: 9999px;
-
-      /* Elevation & Transitions */
-      --shadow-sm: 0 1px 3px rgba(28, 31, 29, 0.04);
-      --shadow-md: 0 12px 32px rgba(28, 31, 29, 0.06);
-      --transition: 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --radius:       14px;
+      --ease:         0.22s cubic-bezier(0.4,0,0.2,1);
+      --nav-height:   64px;
     }
 
-    /* ==========================================================================
-       2. RESET & BASE STYLES
-       ========================================================================== */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
+    /* ════════════════════════════════
+       RESET & BASE
+    ════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
-      font-family: var(--font-sans);
-      background-color: var(--bg-page);
-      color: var(--text-primary);
-      line-height: 1.6;
-      font-size: 1rem;
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      overflow-x: hidden;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
     }
 
-    main {
-      flex: 1;
+    main { flex: 1; }
+
+    /* ════════════════════════════════
+       SINGLE-FILE VIEW ROUTING
+    ════════════════════════════════ */
+    .page-view {
+      display: none;
     }
 
-    img, svg {
+    .page-view.active {
       display: block;
-      max-width: 100%;
+      animation: viewFade 0.35s ease forwards;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
+    @keyframes viewFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
     }
 
-    button {
-      font-family: var(--font-sans);
-      font-size: inherit;
-      color: inherit;
-      background: none;
-      border: none;
+    /* ════════════════════════════════
+       NAVBAR
+    ════════════════════════════════ */
+    .navbar-style {
+      background: rgba(17,18,19,0.88) !important;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      min-height: var(--nav-height);
+      padding: 0.5rem 2.5rem;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .navbar-brand {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--white) !important;
+      letter-spacing: 0.06em;
+    }
+
+    .navbar-brand::after { content: 'Isabelle Wu'; }
+
+    .nav-link {
+      font-size: 0.78rem !important;
+      font-weight: 400 !important;
+      letter-spacing: 0.12em !important;
+      text-transform: uppercase !important;
+      color: var(--text-dim) !important;
+      padding: 0.4rem 1rem !important;
+      transition: color var(--ease) !important;
+      position: relative;
       cursor: pointer;
     }
 
-    a:focus-visible,
-    button:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-      border-radius: 6px;
-    }
-
-    .container {
-      width: 100%;
-      max-width: var(--max-width);
-      margin-inline: auto;
-      padding-inline: clamp(1.25rem, 4vw, 2.25rem);
-    }
-
-    /* ==========================================================================
-       3. STICKY HEADER & NAVIGATION
-       ========================================================================== */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      height: var(--nav-height);
-      background-color: rgba(250, 251, 249, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .nav-inner {
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem;
-    }
-
-    .brand-link {
-      font-size: 1.05rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      transition: opacity var(--transition);
-    }
-
-    .brand-link:hover {
-      opacity: 0.72;
-    }
-
-    .brand-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: var(--accent);
-    }
-
-    .nav-links {
-      display: none;
-      align-items: center;
-      gap: 2rem;
-      list-style: none;
-    }
-
-    .nav-link {
-      font-size: 0.92rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      padding-block: 0.35rem;
-      position: relative;
-      transition: color var(--transition);
-    }
-
-    .nav-link:hover {
-      color: var(--text-primary);
-    }
-
-    .nav-link.is-active {
-      color: var(--text-primary);
-    }
-
-    .nav-link.is-active::after {
+    .nav-link::after {
       content: '';
       position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -2px;
-      height: 1.5px;
-      background-color: var(--accent);
-      border-radius: 2px;
+      bottom: -2px; left: 1rem; right: 1rem;
+      height: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transition: transform var(--ease);
+      transform-origin: left;
     }
 
-    .nav-resume {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--accent-tag-text);
-      background-color: var(--accent-tag-bg);
-      padding: 0.48rem 0.95rem;
-      border-radius: var(--radius-pill);
-      transition: background-color var(--transition), color var(--transition);
+    .nav-link:hover,
+    .nav-link.active { color: var(--white) !important; }
+    .nav-link:hover::after,
+    .nav-link.active::after { transform: scaleX(1); }
+
+    .navbar-toggler { border-color: var(--border) !important; }
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(200,205,210,0.8)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
     }
 
-    .nav-resume:hover {
-      background-color: var(--accent);
-      color: #FFFFFF;
-    }
-
-    /* Mobile Hamburger */
-    .nav-toggle {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 42px;
-      height: 42px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-subtle);
-      background-color: var(--bg-card);
-      color: var(--text-primary);
-      transition: background-color var(--transition);
-    }
-
-    .nav-toggle:hover {
-      background-color: var(--bg-tinted);
-    }
-
-    .mobile-menu {
-      display: none;
-      position: absolute;
-      top: var(--nav-height);
-      left: 0;
-      right: 0;
-      background-color: var(--bg-page);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 1rem clamp(1.25rem, 4vw, 2.25rem) 1.5rem;
-      box-shadow: var(--shadow-md);
-    }
-
-    .mobile-menu.is-open {
-      display: block;
-    }
-
-    .mobile-menu ul {
-      list-style: none;
+    /* ════════════════════════════════
+       HERO (HOME)
+    ════════════════════════════════ */
+    #grad1 {
+      min-height: 88vh;
       display: flex;
       flex-direction: column;
-      gap: 0.25rem;
-    }
-
-    .mobile-menu a {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.8rem 0.25rem;
-      font-size: 1rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .mobile-menu a.is-active {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    .mobile-menu a:last-child {
-      border-bottom: none;
-    }
-
-    /* ==========================================================================
-       4. TAB VIEW MANAGEMENT
-       ========================================================================== */
-    .tab-view {
-      display: none;
-      padding-block: clamp(3rem, 6vw, 5rem) clamp(4rem, 7vw, 6rem);
-      animation: viewFadeIn 260ms ease;
-    }
-
-    .tab-view.is-active {
-      display: block;
-    }
-
-    @keyframes viewFadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(6px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* ==========================================================================
-       5. SHARED UI COMPONENTS (Pills, Buttons, Cards)
-       ========================================================================== */
-    .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      list-style: none;
-    }
-
-    .tag-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.28rem 0.72rem;
-      border-radius: var(--radius-pill);
-      background-color: var(--accent-tag-bg);
-      color: var(--accent-tag-text);
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: -0.005em;
-    }
-
-    .tag-pill-neutral {
-      background-color: var(--bg-tinted);
-      color: var(--text-secondary);
-      border: 1px solid var(--border-subtle);
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
       justify-content: center;
-      gap: 0.5rem;
-      padding: 0.72rem 1.35rem;
-      border-radius: var(--radius-pill);
-      background-color: var(--accent);
-      color: #FFFFFF;
-      font-size: 0.92rem;
-      font-weight: 500;
-      min-height: 44px;
-      transition: background-color var(--transition), transform var(--transition);
+      align-items: flex-start;
+      padding: calc(var(--nav-height) + 4rem) 3rem 4rem;
+      position: relative;
+      overflow: hidden;
     }
 
-    .btn-primary:hover {
-      background-color: var(--accent-hover);
-      transform: translateY(-1px);
+    #grad1::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 55% 55% at 75% 25%, rgba(157,180,192,0.07) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 60% at 15% 75%, rgba(162,89,255,0.05) 0%, transparent 60%),
+        radial-gradient(ellipse 30% 40% at 50% 55%, rgba(157,180,192,0.04) 0%, transparent 55%);
+      pointer-events: none;
     }
 
-    .btn-primary svg {
-      transition: transform var(--transition);
+    #grad1::after {
+      content: '';
+      position: absolute;
+      top: 8%; right: 6%;
+      width: 420px; height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(157,180,192,0.06) 0%, transparent 70%);
+      animation: breathe 8s ease-in-out infinite;
+      pointer-events: none;
     }
 
-    .btn-primary:hover svg {
-      transform: translateX(3px);
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); opacity: 0.6; }
+      50%      { transform: scale(1.12); opacity: 1; }
     }
 
-    .btn-subtle {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-size: 0.92rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      padding: 0.5rem 0;
-      transition: color var(--transition);
+    .hero-blob {
+      position: absolute;
+      top: 50%; right: 4%;
+      transform: translateY(-50%);
+      width: 340px;
+      opacity: 0.06;
+      pointer-events: none;
     }
 
-    .btn-subtle:hover {
-      color: var(--accent-hover);
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      opacity: 0;
+      transform: translateY(28px);
+      animation: fadeUp 0.9s ease forwards 0.15s;
     }
 
-    /* ==========================================================================
-       6. HOME TAB (Minimal Hero + Featured Visual SD Card)
-       ========================================================================== */
-    .hero-block {
-      max-width: 780px;
-      margin-bottom: clamp(3rem, 6vw, 4.5rem);
-    }
-
-    .hero-title {
-      font-size: clamp(2.15rem, 4.8vw, 3.35rem);
-      font-weight: 600;
-      line-height: 1.15;
-      letter-spacing: -0.032em;
-      color: var(--text-primary);
-    }
-
-    .hero-continuation {
-      display: block;
-      margin-top: 0.35rem;
+    .hero-eyebrow {
+      font-size: 0.72rem;
       font-weight: 400;
-      color: var(--text-secondary);
-    }
-
-    /* Featured Case Study Wide Card */
-    .featured-section-label {
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-tertiary);
-      margin-bottom: 1rem;
-    }
-
-    .feature-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: 1fr;
-      box-shadow: var(--shadow-sm);
-      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
-    }
-
-    .feature-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--border-strong);
-    }
-
-    .feature-media {
-      position: relative;
-      background-color: var(--bg-tinted);
-      min-height: 260px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: clamp(1.5rem, 3.5vw, 2.5rem);
-      border-bottom: 1px solid var(--border-subtle);
-      overflow: hidden;
-    }
-
-    /* Keeps your real cover image cropped cleanly when uncommented */
-    .feature-media img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .visual-sd-mockup {
-      width: 100%;
-      max-width: 440px;
-      height: auto;
-      filter: drop-shadow(0 12px 24px rgba(28, 31, 29, 0.08));
-      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .feature-card:hover .visual-sd-mockup {
-      transform: scale(1.02);
-    }
-
-    .feature-body {
-      padding: clamp(1.65rem, 3.5vw, 2.6rem);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 1.1rem;
-    }
-
-    .feature-title {
-      font-size: clamp(1.6rem, 2.8vw, 2.1rem);
-      font-weight: 600;
-      letter-spacing: -0.025em;
-      line-height: 1.2;
-      color: var(--text-primary);
-    }
-
-    .feature-summary {
-      font-size: 0.98rem;
-      color: var(--text-secondary);
-      line-height: 1.65;
-      max-width: 48ch;
-    }
-
-    .feature-cta {
-      margin-top: 0.35rem;
-    }
-
-    .home-explore-row {
-      margin-top: 2rem;
-      display: flex;
-      justify-content: flex-end;
-    }
-
-    /* ==========================================================================
-       7. PROJECTS TAB
-       ========================================================================== */
-    .page-header {
-      margin-bottom: clamp(2.25rem, 4.5vw, 3.25rem);
-    }
-
-    .page-title {
-      font-size: clamp(2rem, 4vw, 2.65rem);
-      font-weight: 600;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      color: var(--text-primary);
-    }
-
-    .page-subtitle {
-      margin-top: 0.6rem;
-      font-size: 1rem;
-      color: var(--text-secondary);
-      max-width: 56ch;
-    }
-
-    .projects-secondary-grid {
-      margin-top: 1.75rem;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-    }
-
-    .project-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: var(--shadow-sm);
-      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
-    }
-
-    .project-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--border-strong);
-    }
-
-    .project-card-thumb {
-      position: relative;
-      aspect-ratio: 16 / 9;
-      background-color: var(--bg-tinted);
-      border-bottom: 1px solid var(--border-subtle);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      text-align: center;
-      color: var(--text-tertiary);
-      font-size: 0.85rem;
-      font-weight: 500;
-      overflow: hidden;
-    }
-
-    .project-card-thumb img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .project-card-thumb svg {
-      width: 100%;
-      max-width: 240px;
-      height: auto;
-      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .project-card:hover .project-card-thumb svg {
-      transform: scale(1.03);
-    }
-
-    .project-card-body {
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.8rem;
-      flex: 1;
-    }
-
-    .project-card-title {
-      font-size: 1.25rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-    }
-
-    .project-card-desc {
-      font-size: 0.93rem;
-      color: var(--text-secondary);
-      flex: 1;
-    }
-
-    .project-card-footer {
-      padding-top: 0.85rem;
-      border-top: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--accent-tag-text);
-    }
-
-    /* ==========================================================================
-       8. ABOUT TAB (Two-Column Layout)
-       ========================================================================== */
-    .about-layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: clamp(2.25rem, 5vw, 4rem);
-      align-items: start;
-    }
-
-    .portrait-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 0.85rem;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .portrait-frame {
-      position: relative;
-      aspect-ratio: 4 / 5;
-      border-radius: var(--radius-sm);
-      background-color: var(--bg-tinted);
-      border: 1px dashed var(--border-strong);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 1.5rem;
-      color: var(--text-secondary);
-    }
-
-    .portrait-frame img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-    }
-
-    .portrait-placeholder-label {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      margin-top: 0.75rem;
-    }
-
-    .portrait-placeholder-hint {
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      margin-top: 0.25rem;
-    }
-
-    .portrait-placeholder-hint code {
-      background-color: var(--bg-card);
-      padding: 0.12rem 0.4rem;
-      border-radius: 5px;
-      font-size: 0.78rem;
-      color: var(--accent-tag-text);
-    }
-
-    .quick-links {
-      margin-top: 1.25rem;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.6rem;
-    }
-
-    .quick-link-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      padding: 0.65rem 0.85rem;
-      border-radius: var(--radius-sm);
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      font-size: 0.86rem;
-      font-weight: 500;
-      color: var(--text-primary);
-      min-height: 42px;
-      transition: border-color var(--transition), background-color var(--transition), color var(--transition);
-    }
-
-    .quick-link-btn:hover {
-      border-color: var(--accent);
-      background-color: var(--accent-tag-bg);
-      color: var(--accent-tag-text);
-    }
-
-    .about-blurb-box {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: clamp(1.5rem, 3vw, 2rem);
-      margin-bottom: 2rem;
-    }
-
-    .about-blurb-box p {
-      color: var(--text-secondary);
-      font-size: 1rem;
-      line-height: 1.72;
-      margin-bottom: 1rem;
-    }
-
-    .about-blurb-box p:last-child {
-      margin-bottom: 0;
-    }
-
-    .editable-hint-badge {
-      display: inline-block;
-      font-size: 0.74rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent-tag-text);
-      background-color: var(--accent-tag-bg);
-      padding: 0.22rem 0.65rem;
-      border-radius: var(--radius-pill);
-      margin-bottom: 1rem;
-    }
-
-    .about-details-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-    }
-
-    .about-info-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 1.35rem 1.5rem;
-    }
-
-    .about-info-heading {
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-tertiary);
-      margin-bottom: 0.85rem;
-    }
-
-    .about-edu-school {
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .about-edu-degree {
-      font-size: 0.92rem;
-      color: var(--text-secondary);
-      margin-top: 0.2rem;
-    }
-
-    /* ==========================================================================
-       9. VISUAL SD CASE STUDY VIEW
-       ========================================================================== */
-    .cs-back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      padding: 0.45rem 0.9rem;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border-subtle);
-      background-color: var(--bg-card);
-      margin-bottom: 2rem;
-      transition: border-color var(--transition), color var(--transition), background-color var(--transition);
-    }
-
-    .cs-back-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent-tag-text);
-      background-color: var(--accent-tag-bg);
-    }
-
-    .cs-header {
-      max-width: 780px;
-      margin-bottom: 2rem;
-    }
-
-    .cs-title {
-      font-size: clamp(2.1rem, 4.5vw, 3.1rem);
-      font-weight: 600;
-      letter-spacing: -0.03em;
-      line-height: 1.12;
-      margin-top: 0.9rem;
-      color: var(--text-primary);
-    }
-
-    .cs-subtitle {
-      margin-top: 0.85rem;
-      font-size: 1.08rem;
-      color: var(--text-secondary);
-      line-height: 1.6;
-    }
-
-    .cs-meta-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.25rem;
-      padding: 1.4rem 1.6rem;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      margin-bottom: 2.25rem;
-    }
-
-    .cs-meta-label {
-      font-size: 0.74rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-tertiary);
-      margin-bottom: 0.25rem;
-    }
-
-    .cs-meta-value {
-      font-size: 0.92rem;
-      font-weight: 500;
-      color: var(--text-primary);
-    }
-
-    .cs-hero-placeholder {
-      position: relative;
-      aspect-ratio: 16 / 9;
-      background-color: var(--bg-tinted);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
-      margin-bottom: 3.5rem;
-      overflow: hidden;
-    }
-
-    .cs-hero-placeholder img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .cs-sections {
-      display: flex;
-      flex-direction: column;
-      gap: 3.5rem;
-      max-width: 820px;
-    }
-
-    .cs-section {
-      padding-top: 2rem;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    .cs-section-num {
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 0.5rem;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
     }
 
-    .cs-section-title {
-      font-size: clamp(1.4rem, 2.6vw, 1.75rem);
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-      margin-bottom: 1rem;
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 32px; height: 1px;
+      background: var(--accent);
     }
 
-    .cs-section p {
-      color: var(--text-secondary);
-      font-size: 0.98rem;
-      line-height: 1.72;
-      margin-bottom: 1rem;
+    #grad1 h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 800;
+      line-height: 1.0;
+      color: var(--white);
+      letter-spacing: -0.03em;
+      margin-bottom: 1.4rem;
     }
 
-    .cs-section p:last-child {
-      margin-bottom: 0;
+    .header {
+      font-size: clamp(0.86rem, 1.5vw, 0.98rem);
+      font-weight: 300;
+      color: var(--text-dim);
+      letter-spacing: 0.03em;
+      margin-bottom: 0.4rem;
+      max-width: 620px;
     }
 
-    .cs-callout-grid {
-      display: grid;
-      grid-template-columns: 1fr;
+    .hero-line {
+      width: 1px;
+      height: 72px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+      margin-top: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.9s;
+    }
+
+    /* ════════════════════════════════
+       SECTION HEADERS
+    ════════════════════════════════ */
+    .section-label {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 3rem 20px 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 1rem;
-      margin-top: 1.25rem;
     }
 
-    .cs-callout-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 1.25rem 1.35rem;
+    .section-label-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex: 1;
     }
 
-    .cs-callout-card h4 {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      margin-bottom: 0.35rem;
+    .section-label span {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      white-space: nowrap;
     }
 
-    .cs-callout-card p {
-      font-size: 0.9rem;
-      margin-bottom: 0;
+    .section-label-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+      max-width: 80px;
     }
 
-    .cs-image-grid {
+    .section-more-link {
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color var(--ease);
+    }
+
+    .section-more-link:hover {
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    /* ════════════════════════════════
+       FEATURED CASE STUDY CARD
+    ════════════════════════════════ */
+    .featured-wrap {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 20px 36px;
+    }
+
+    .featured-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.25rem;
-      margin-top: 1.5rem;
+      grid-template-columns: 1.25fr 1fr;
+      transition: border-color var(--ease), transform var(--ease), box-shadow var(--ease);
     }
 
-    .cs-figure-placeholder {
-      background-color: var(--bg-tinted);
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius-md);
-      aspect-ratio: 4 / 3;
+    .featured-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 56px rgba(0,0,0,0.4), 0 0 0 1px var(--border-hover);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .featured-card:hover .figma-thumb { transform: scale(1.03); filter: brightness(1); }
+    .featured-card:hover .figma-overlay { opacity: 1; }
+    .featured-card:hover .featured-cta {
+      border-color: var(--accent);
+      color: var(--white);
+      background: var(--accent-dim);
+    }
+    .featured-card:hover .featured-cta-arrow { transform: translate(3px, -3px); }
+
+    .featured-preview {
+      position: relative;
+      min-height: 380px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .featured-body {
+      padding: 2.25rem 2.4rem;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 1.5rem;
-      color: var(--text-secondary);
-      font-size: 0.88rem;
-    }
-
-    .cs-figure-wide {
-      aspect-ratio: 16 / 9;
-      margin-top: 1.5rem;
-    }
-
-    .cs-bottom-nav {
-      margin-top: 4rem;
-      padding-top: 2rem;
-      border-top: 1px solid var(--border-subtle);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 1.4rem;
     }
 
-    /* ==========================================================================
-       10. MINIMAL FOOTER
-       ========================================================================== */
-    .site-footer {
-      border-top: 1px solid var(--border-subtle);
-      padding-block: 1.75rem;
-      background-color: var(--bg-page);
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      font-size: 0.86rem;
-      color: var(--text-secondary);
-    }
-
-    .footer-left {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.75rem 1.25rem;
-    }
-
-    .status-pill {
+    .featured-kicker {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      font-size: 0.82rem;
-      color: var(--accent-tag-text);
-      background-color: var(--accent-tag-bg);
-      padding: 0.25rem 0.7rem;
-      border-radius: var(--radius-pill);
-    }
-
-    .status-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background-color: var(--accent);
-    }
-
-    .footer-links {
-      display: flex;
-      align-items: center;
-      gap: 1.35rem;
-    }
-
-    .footer-links a {
-      color: var(--text-secondary);
+      gap: 0.5rem;
+      font-size: 0.7rem;
       font-weight: 500;
-      transition: color var(--transition);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid rgba(157,180,192,0.22);
+      border-radius: 20px;
+      padding: 4px 12px;
+      width: fit-content;
+      margin-bottom: 1rem;
     }
 
-    .footer-links a:hover {
-      color: var(--accent-hover);
-    }
-
-    /* ==========================================================================
-       11. RESPONSIVE BREAKPOINTS
-       ========================================================================== */
-    @media (min-width: 720px) {
-      .nav-links {
-        display: flex;
-      }
-
-      .nav-toggle,
-      .mobile-menu {
-        display: none !important;
-      }
-
-      .feature-card {
-        grid-template-columns: 1.15fr 1fr;
-      }
-
-      .feature-media {
-        border-bottom: none;
-        border-right: 1px solid var(--border-subtle);
-        min-height: 360px;
-      }
-
-      .projects-secondary-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .about-layout {
-        grid-template-columns: 300px 1fr;
-      }
-
-      .about-details-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .cs-meta-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-
-      .cs-callout-grid,
-      .cs-image-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- ========================================================================
-       STICKY MINIMAL HEADER
-       ======================================================================== -->
-  <header class="site-header">
-    <div class="container nav-inner">
-      <a href="#home" class="brand-link" data-nav="home" aria-label="Isabelle Wu — Home">
-        Isabelle Wu<span class="brand-dot" aria-hidden="true"></span>
-      </a>
-
-      <!-- Desktop Navigation -->
-      <nav aria-label="Primary Navigation">
-        <ul class="nav-links">
-          <li><a href="#home" class="nav-link is-active" data-nav="home">Home</a></li>
-          <li><a href="#projects" class="nav-link" data-nav="projects">Projects</a></li>
-          <li><a href="#about" class="nav-link" data-nav="about">About</a></li>
-          <li>
-            <!-- EDIT: Upload your resume PDF as "resume.pdf" in your GitHub repo root -->
-            <a href="resume.pdf" class="nav-resume" target="_blank" rel="noopener noreferrer">
-              Resume
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
-            </a>
-          </li>
-        </ul>
-      </nav>
-
-      <!-- Mobile Menu Toggle -->
-      <button
-        type="button"
-        class="nav-toggle"
-        id="navToggle"
-        aria-label="Toggle menu"
-        aria-expanded="false"
-        aria-controls="mobileMenu"
-      >
-        <svg id="iconOpen" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="4" y1="7" x2="20" y2="7"></line>
-          <line x1="4" y1="12" x2="20" y2="12"></line>
-          <line x1="4" y1="17" x2="20" y2="17"></line>
-        </svg>
-        <svg id="iconClose" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;" aria-hidden="true">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
-    </div>
-
-    <!-- Mobile Navigation Drawer -->
-    <div class="mobile-menu" id="mobileMenu" aria-label="Mobile Navigation">
-      <ul>
-        <li><a href="#home" data-nav="home" class="is-active">Home</a></li>
-        <li><a href="#projects" data-nav="projects">Projects</a></li>
-        <li><a href="#about" data-nav="about">About</a></li>
-        <li><a href="resume.pdf" target="_blank" rel="noopener noreferrer">Resume ↗</a></li>
-      </ul>
-    </div>
-  </header>
-
-  <main>
-    <!-- ======================================================================
-         TAB 1: HOME (Minimal Hero + Visual SD Featured Case Study)
-         ====================================================================== -->
-    <section id="view-home" class="tab-view is-active" aria-label="Home">
-      <div class="container">
-        <!-- Minimalist Hero -->
-        <div class="hero-block">
-          <h1 class="hero-title">
-            Hi, I'm a product designer
-            <!-- EDIT: Customize your continuation phrase below -->
-            <span class="hero-continuation">designing intuitive, human-centered digital products.</span>
-          </h1>
-        </div>
-
-        <!-- Featured Case Study: Visual SD -->
-        <p class="featured-section-label">Featured Case Study</p>
-        <article class="feature-card">
-          <div class="feature-media">
-            <!--
-              EDIT: To use your own cover image, upload it to images/visual-sd-cover.png,
-              uncomment the <img> tag below, and remove the <svg> mockup underneath.
-            -->
-            <!-- <img src="images/visual-sd-cover.png" alt="Visual SD case study preview" /> -->
-
-            <!-- Minimal UI Preview Mockup for Visual SD -->
-            <svg class="visual-sd-mockup" viewBox="0 0 420 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Visual SD interface mockup">
-              <rect x="4" y="4" width="412" height="272" rx="14" fill="#FFFFFF" stroke="#E3E7E1" stroke-width="2"/>
-              <!-- Top App Bar -->
-              <rect x="4" y="4" width="412" height="36" rx="14" fill="#FAFBF9"/>
-              <line x1="4" y1="40" x2="416" y2="40" stroke="#E3E7E1"/>
-              <circle cx="26" cy="22" r="4.5" fill="#CDD4CA"/>
-              <circle cx="42" cy="22" r="4.5" fill="#CDD4CA"/>
-              <circle cx="58" cy="22" r="4.5" fill="#CDD4CA"/>
-              <rect x="155" y="16" width="110" height="12" rx="6" fill="#E8EEE9"/>
-              <!-- Left Sidebar / Filter Panel -->
-              <rect x="20" y="56" width="108" height="204" rx="10" fill="#F1F4F0"/>
-              <rect x="34" y="74" width="64" height="10" rx="5" fill="#687B6C"/>
-              <rect x="34" y="96" width="80" height="8" rx="4" fill="#CDD4CA"/>
-              <rect x="34" y="114" width="68" height="8" rx="4" fill="#CDD4CA"/>
-              <rect x="34" y="138" width="80" height="24" rx="8" fill="#FFFFFF" stroke="#E3E7E1"/>
-              <rect x="34" y="170" width="80" height="24" rx="8" fill="#E8EEE9"/>
-              <rect x="34" y="202" width="80" height="24" rx="8" fill="#FFFFFF" stroke="#E3E7E1"/>
-              <!-- Main Map / Visual Canvas -->
-              <rect x="142" y="56" width="258" height="132" rx="10" fill="#FAFBF9" stroke="#E3E7E1"/>
-              <path d="M164 148 C198 112, 240 162, 286 106 C318 68, 352 118, 380 94" stroke="#687B6C" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-              <circle cx="164" cy="148" r="5.5" fill="#687B6C"/>
-              <circle cx="286" cy="106" r="5.5" fill="#687B6C"/>
-              <circle cx="380" cy="94" r="5.5" fill="#687B6C"/>
-              <!-- Bottom Metric Cards -->
-              <rect x="142" y="202" width="122" height="58" rx="10" fill="#F1F4F0"/>
-              <rect x="156" y="218" width="52" height="8" rx="4" fill="#687B6C"/>
-              <rect x="156" y="234" width="86" height="8" rx="4" fill="#CDD4CA"/>
-              <rect x="278" y="202" width="122" height="58" rx="10" fill="#E8EEE9"/>
-              <rect x="292" y="218" width="62" height="8" rx="4" fill="#435347"/>
-              <rect x="292" y="234" width="82" height="8" rx="4" fill="#9EB0A2"/>
-            </svg>
-          </div>
-
-          <div class="feature-body">
-            <!-- EDIT: Visual SD Tags -->
-            <ul class="tag-row">
-              <li class="tag-pill">Product Design</li>
-              <li class="tag-pill">UX Research</li>
-              <li class="tag-pill">Case Study</li>
-            </ul>
-
-            <h2 class="feature-title">Visual SD</h2>
-
-            <!-- EDIT: Short 2-sentence summary for Visual SD -->
-            <p class="feature-summary">
-              Designing an intuitive, visual-first discovery experience for exploring San Diego spaces, data, and local stories. Focused on simplifying complex navigation into a calm, scannable interface.
-            </p>
-
-            <div class="feature-cta">
-              <a href="#visual-sd" class="btn-primary" data-nav="visual-sd">
-                Read Case Study
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Subtle link to Projects tab -->
-        <div class="home-explore-row">
-          <a href="#projects" class="btn-subtle" data-nav="projects">
-            View all projects →
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         TAB 2: PROJECTS
-         ====================================================================== -->
-    <section id="view-projects" class="tab-view" aria-label="Projects">
-      <div class="container">
-        <header class="page-header">
-          <h1 class="page-title">Projects</h1>
-          <p class="page-subtitle">Selected product design case studies, UX explorations, and front-end web builds.</p>
-        </header>
-
-        <!-- Featured Project 01: Visual SD (links to exact same case study view) -->
-        <article class="feature-card">
-          <div class="feature-media">
-            <!-- EDIT: Uncomment when you add images/visual-sd-cover.png -->
-            <!-- <img src="images/visual-sd-cover.png" alt="Visual SD case study preview" /> -->
-            <svg class="visual-sd-mockup" viewBox="0 0 420 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Visual SD interface mockup">
-              <rect x="4" y="4" width="412" height="272" rx="14" fill="#FFFFFF" stroke="#E3E7E1" stroke-width="2"/>
-              <rect x="4" y="4" width="412" height="36" rx="14" fill="#FAFBF9"/>
-              <line x1="4" y1="40" x2="416" y2="40" stroke="#E3E7E1"/>
-              <circle cx="26" cy="22" r="4.5" fill="#CDD4CA"/>
-              <circle cx="42" cy="22" r="4.5" fill="#CDD4CA"/>
-              <circle cx="58" cy="22" r="4.5" fill="#CDD4CA"/>
-              <rect x="155" y="16" width="110" height="12" rx="6" fill="#E8EEE9"/>
-              <rect x="20" y="56" width="108" height="204" rx="10" fill="#F1F4F0"/>
-              <rect x="34" y="74" width="64" height="10" rx="5" fill="#687B6C"/>
-              <rect x="34" y="96" width="80" height="8" rx="4" fill="#CDD4CA"/>
-              <rect x="34" y="114" width="68" height="8" rx="4" fill="#CDD4CA"/>
-              <rect x="34" y="138" width="80" height="24" rx="8" fill="#FFFFFF" stroke="#E3E7E1"/>
-              <rect x="34" y="170" width="80" height="24" rx="8" fill="#E8EEE9"/>
-              <rect x="34" y="202" width="80" height="24" rx="8" fill="#FFFFFF" stroke="#E3E7E1"/>
-              <rect x="142" y="56" width="258" height="132" rx="10" fill="#FAFBF9" stroke="#E3E7E1"/>
-              <path d="M164 148 C198 112, 240 162, 286 106 C318 68, 352 118, 380 94" stroke="#687B6C" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-              <circle cx="164" cy="148" r="5.5" fill="#687B6C"/>
-              <circle cx="286" cy="106" r="5.5" fill="#687B6C"/>
-              <circle cx="380" cy="94" r="5.5" fill="#687B6C"/>
-              <rect x="142" y="202" width="122" height="58" rx="10" fill="#F1F4F0"/>
-              <rect x="156" y="218" width="52" height="8" rx="4" fill="#687B6C"/>
-              <rect x="156" y="234" width="86" height="8" rx="4" fill="#CDD4CA"/>
-              <rect x="278" y="202" width="122" height="58" rx="10" fill="#E8EEE9"/>
-              <rect x="292" y="218" width="62" height="8" rx="4" fill="#435347"/>
-              <rect x="292" y="234" width="82" height="8" rx="4" fill="#9EB0A2"/>
-            </svg>
-          </div>
-          <div class="feature-body">
-            <ul class="tag-row">
-              <li class="tag-pill">Product Design</li>
-              <li class="tag-pill">UX Research</li>
-              <li class="tag-pill">Case Study</li>
-            </ul>
-            <h2 class="feature-title">Visual SD</h2>
-            <p class="feature-summary">
-              Designing an intuitive, visual-first discovery experience for exploring San Diego spaces, data, and local stories. Focused on simplifying complex navigation into a calm, scannable interface.
-            </p>
-            <div class="feature-cta">
-              <a href="#visual-sd" class="btn-primary" data-nav="visual-sd">
-                Read Case Study
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!--
-          EDIT: Additional Projects Grid
-          Duplicate an <article class="project-card"> block to add more projects,
-          or delete any card you don't need yet.
-        -->
-        <div class="projects-secondary-grid">
-          <!-- Case Study: Mylo -->
-          <article class="project-card">
-            <div class="project-card-thumb">
-              <!-- EDIT: Replace with Mylo cover image (uncomment <img> and remove <svg> below) -->
-              <!-- <img src="images/mylo-cover.png" alt="Mylo project preview" /> -->
-              <svg viewBox="0 0 280 158" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Mylo neuroplasticity UI preview">
-                <rect x="6" y="6" width="268" height="146" rx="12" fill="#FFFFFF" stroke="#E3E7E1" stroke-width="1.5"/>
-                <!-- Neural pathway nodes -->
-                <path d="M52 104 C82 54, 124 116, 158 64 C182 28, 212 86, 232 58" stroke="#687B6C" stroke-width="2.25" stroke-linecap="round" fill="none"/>
-                <circle cx="52" cy="104" r="6" fill="#E8EEE9" stroke="#687B6C" stroke-width="2"/>
-                <circle cx="105" cy="84" r="5" fill="#687B6C"/>
-                <circle cx="158" cy="64" r="6.5" fill="#E8EEE9" stroke="#687B6C" stroke-width="2"/>
-                <circle cx="232" cy="58" r="5.5" fill="#687B6C"/>
-                <!-- Habit loop pill cards -->
-                <rect x="26" y="122" width="68" height="14" rx="7" fill="#E8EEE9"/>
-                <rect x="104" y="122" width="84" height="14" rx="7" fill="#F1F4F0"/>
-                <rect x="198" y="122" width="56" height="14" rx="7" fill="#E8EEE9"/>
-              </svg>
-            </div>
-            <div class="project-card-body">
-              <ul class="tag-row">
-                <li class="tag-pill">2026 Figma Design-a-thon</li>
-                <li class="tag-pill">Product Design</li>
-                <li class="tag-pill tag-pill-neutral">Neuroplasticity</li>
-              </ul>
-              <h3 class="project-card-title">Mylo</h3>
-              <p class="project-card-desc">
-                Created for the 2026 Figma Design-a-thon, Mylo is an interactive experience designed to teach people how to maximize their neuroplasticity through approachable, science-backed habits and learning loops.
-              </p>
-              <div class="project-card-footer">
-                <!-- EDIT: Replace href below with your Mylo Figma file URL -->
-                <a href="https://www.figma.com/proto/BqcznQYKyTmj6sSxYizTYq/Mylo?node-id=38-480&t=DTQLNB0XV6osBdUS-1" target="_blank" rel="noopener noreferrer">View Figma File ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 03: Footprint -->
-          <article class="project-card">
-            <div class="project-card-thumb">
-              <!-- EDIT: Replace with Footprint cover image (uncomment <img> and remove <svg> below) -->
-              <!-- <img src="images/footprint-cover.png" alt="Footprint climate tracker preview" /> -->
-              <svg viewBox="0 0 280 158" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Footprint climate tracker UI preview">
-                <rect x="6" y="6" width="268" height="146" rx="12" fill="#FFFFFF" stroke="#E3E7E1" stroke-width="1.5"/>
-                <!-- Progress ring -->
-                <circle cx="72" cy="79" r="34" stroke="#E8EEE9" stroke-width="8"/>
-                <path d="M72 45 A34 34 0 1 1 42 95" stroke="#687B6C" stroke-width="8" stroke-linecap="round"/>
-                <circle cx="72" cy="79" r="12" fill="#F1F4F0"/>
-                <!-- Carbon metrics bars -->
-                <rect x="130" y="42" width="64" height="8" rx="4" fill="#687B6C"/>
-                <rect x="130" y="62" width="118" height="10" rx="5" fill="#F1F4F0"/>
-                <rect x="130" y="62" width="82" height="10" rx="5" fill="#687B6C"/>
-                <rect x="130" y="84" width="118" height="10" rx="5" fill="#F1F4F0"/>
-                <rect x="130" y="84" width="56" height="10" rx="5" fill="#9EB0A2"/>
-                <rect x="130" y="106" width="118" height="10" rx="5" fill="#F1F4F0"/>
-                <rect x="130" y="106" width="96" height="10" rx="5" fill="#CDD4CA"/>
-              </svg>
-            </div>
-            <div class="project-card-body">
-              <ul class="tag-row">
-                <li class="tag-pill">Climate Tracker</li>
-                <li class="tag-pill">UI/UX Design</li>
-                <li class="tag-pill tag-pill-neutral">Mobile App</li>
-              </ul>
-              <h3 class="project-card-title">Footprint</h3>
-              <p class="project-card-desc">
-                A climate tracker built to help users understand, monitor, and lower their everyday environmental footprint through intuitive data visualization and actionable daily goals.
-              </p>
-              <div class="project-card-footer">
-                <!-- EDIT: Replace href below with your Footprint Figma file URL -->
-                <a href="https://www.figma.com/file/YOUR-FOOTPRINT-LINK" target="_blank" rel="noopener noreferrer">View Figma File ↗</a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         TAB 3: ABOUT (Separate Tab with Editable Personal Blurb)
-         ====================================================================== -->
-    <section id="view-about" class="tab-view" aria-label="About Me">
-      <div class="container">
-        <header class="page-header">
-          <h1 class="page-title">About Me</h1>
-        </header>
-
-        <div class="about-layout">
-          <!-- Left Column: Portrait & Quick Links -->
-          <aside>
-            <div class="portrait-card">
-              <div class="portrait-frame">
-                <!--
-                  EDIT: Add your photo!
-                  1. Upload your photo to images/headshot.jpg in your GitHub repo.
-                  2. Uncomment the <img> tag below and delete the placeholder elements.
-                -->
-                <!-- <img src="images/headshot.jpg" alt="Portrait of Isabelle Wu" /> -->
-
-                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="12" cy="7" r="4"></circle>
-                </svg>
-                <p class="portrait-placeholder-label">Your Photo Here</p>
-                <p class="portrait-placeholder-hint">Add <code>images/headshot.jpg</code></p>
-              </div>
-            </div>
-
-            <!-- EDIT: Update your personal Email, LinkedIn, GitHub, and Resume links -->
-            <div class="quick-links">
-              <a href="mailto:isabellemwu@gmail.com" class="quick-link-btn">Email</a>
-              <a href="https://www.linkedin.com/in/isabelle-wu-766269241/ class"="quick-link-btn" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <a href="https://github.com/isabelllewu" class="quick-link-btn" target="_blank" rel="noopener noreferrer">GitHub</a>
-              <a href="resume.pdf" class="quick-link-btn" target="_blank" rel="noopener noreferrer">Resume</a>
-            </div>
-          </aside>
-
-          <!-- Right Column: Editable Blurb + Education & Skills -->
-          <div>
-            <div class="about-blurb-box">
-              <!-- EDIT: Add your personal About Me blurb here (you can remove the badge below once updated) -->
-              <span class="editable-hint-badge">Your Personal Blurb</span>
-              <p>
-                I'm Isabelle Wu, an aspiring UI/UX designer with a passion for creating innovative designs that improve the world around us.
-
-                Currently, I'm a student at UC San Diego pursuing a degree in Cognitive Science specializing in Machine Learning and Business Economics. Through my studies and personal projects, I aim to develop user-centered designs that enhance user experiences and solve real-world problems.
-
-                I'm an analytical designer at heart — UI/UX gave me exactly what I was looking for: a way to merge creativity with problem-solving. I've joined a community of designers at UC San Diego, leading workshops and planning industry events to bridge the gap between industry and students.
-              </p>
-              <p>
-                When I'm not designing, I'm working on campus at our various sports games! Or I'm watching the warriors, baking my beloved cinnamon roles, exploring new places, trying out new foods, or spending time with friends and family!
-              </p>
-            </div>
-
-            <div class="about-details-grid">
-              <!-- EDIT: Education -->
-              <div class="about-info-card">
-                <h2 class="about-info-heading">Education</h2>
-                <p class="about-edu-school">UC San Diego</p>
-                <p class="about-edu-degree">B.S. in Cognitive Science · Machine  Learning &amp; Business Economics</p>
-              </div>
-
-              <!-- EDIT: Skills & Tools -->
-              <div class="about-info-card">
-                <h2 class="about-info-heading">Skills &amp; Tools</h2>
-                <ul class="tag-row">
-                  <li class="tag-pill">Figma</li>
-                  <li class="tag-pill">Prototyping</li>
-                  <li class="tag-pill">UX Research</li>
-                  <li class="tag-pill">Wireframing</li>
-                  <li class="tag-pill">HTML / CSS</li>
-                  <li class="tag-pill">Design Systems</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         TAB 4: VISUAL SD CASE STUDY VIEW
-         ====================================================================== -->
-    <section id="view-visual-sd" class="tab-view" aria-label="Visual SD Case Study">
-      <div class="container">
-        <button type="button" class="cs-back-btn" id="caseStudyBackBtn">
-          ← Back
-        </button>
-
-        <!-- Case Study Header -->
-        <header class="cs-header">
-          <ul class="tag-row">
-            <li class="tag-pill">Product Design</li>
-            <li class="tag-pill">UX Research</li>
-            <li class="tag-pill">Case Study</li>
-          </ul>
-          <h1 class="cs-title">Visual SD</h1>
-          <!-- EDIT: Case Study Subtitle -->
-          <p class="cs-subtitle">
-            Redesigning how users visually explore and navigate a North Park art studio through a clear, research-backed digital experience.
-          </p>
-        </header>
-
-        <!-- EDIT: Case Study Metadata Grid -->
-        <div class="cs-meta-grid">
-          <div>
-            <p class="cs-meta-label">Role</p>
-            <p class="cs-meta-value">Product Designer</p>
-          </div>
-          <div>
-            <p class="cs-meta-label">Timeline</p>
-            <p class="cs-meta-value">10 Weeks · 2026</p>
-          </div>
-          <div>
-            <p class="cs-meta-label">Team</p>
-            <p class="cs-meta-value">Team Project</p>
-          </div>
-          <div>
-            <p class="cs-meta-label">Tools</p>
-            <p class="cs-meta-value">Figma, FigJam, HTML/CSS</p>
-          </div>
-        </div>
-
-        <!-- EDIT: Large Hero Image Placeholder -->
-        <div class="cs-hero-placeholder">
-          <!-- Uncomment to add your hero banner: <img src="images/visual-sd-hero.png" alt="Visual SD final design showcase" /> -->
-          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#687B6C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-            <circle cx="8.5" cy="8.5" r="1.5"></circle>
-            <polyline points="21 15 16 10 5 21"></polyline>
-          </svg>
-          <p style="margin-top: 0.75rem; font-weight: 500; color: var(--text-primary);">Visual SD Hero Showcase</p>
-          <p style="font-size: 0.85rem; color: var(--text-secondary);">Drop in your Figma cover mockup (images/visual-sd-hero.png)</p>
-        </div>
-
-        <!-- Case Study Body Sections -->
-        <div class="cs-sections">
-          <!-- 01 / Overview & Problem -->
-          <div class="cs-section">
-            <p class="cs-section-num">01 / Overview &amp; Problem</p>
-            <h2 class="cs-section-title">Framing the design challenge</h2>
-            <!-- EDIT: Replace with your Visual SD overview and problem statement -->
-            <p>
-              Founded by Jason Gould, Visual SD is an art and supply studio located in North Park that hosts events, workshops artists open calls and more. 
-              
-            </p>
-            <p>
-               Jason’s current site acts as a placeholder / display board of all current events and is manually tracking event registration payments.
-            </p>
-          </div>
-
-          <!-- 02 / Research & Insights -->
-          <div class="cs-section">
-            <p class="cs-section-num">02 / Research &amp; Insights</p>
-            <h2 class="cs-section-title">What we learned from users</h2>
-            <!-- EDIT: Replace with your research methods and key takeaways -->
-            <p>
-              Core insights from our usability interviews
-
-
-            </p>
-            <div class="cs-callout-grid">
-              <div class="cs-callout-card">
-                <h4>Insight 01 — Information Overload</h4>
-                <p>“There’s no words on this page at all, so I don’t know what you sell.” </p>
-                <p>“There’s too much going on... I don’t know where to look.”
-</p>
-              </div>
-              <div class="cs-callout-card">
-                <h4>Insight 02 — Visual Hierarchy</h4>
-                <p>“I think they can add a little more information about the art that they’re showing off.”</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- 03 / Design Process & Iterations -->
-          <div class="cs-section">
-            <p class="cs-section-num">03 / Design Process &amp; Iterations</p>
-            <h2 class="cs-section-title">From wireframes to refined flows</h2>
-            <!-- EDIT: Describe your wireframing, user flows, and iteration changes -->
-            <p>
-              Walk through how you translated insights into early sketches, low-fidelity wireframes, and usability test iterations.
-            </p>
-            <div class="cs-image-grid">
-              <div class="cs-figure-placeholder">
-                <!-- EDIT: Replace with <img src="images/visual-sd-wireframes.png" alt="Low-fidelity wireframes" /> -->
-                <strong>Wireframes / User Flow</strong>
-                <span style="margin-top: 0.25rem;">Add Figma export here</span>
-              </div>
-              <div class="cs-figure-placeholder">
-                <!-- EDIT: Replace with <img src="images/visual-sd-iterations.png" alt="Design iterations" /> -->
-                <strong>Before &amp; After Iteration</strong>
-                <span style="margin-top: 0.25rem;">Add Figma export here</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- 04 / Final Design -->
-          <div class="cs-section">
-            <p class="cs-section-num">04 / Final Design</p>
-            <h2 class="cs-section-title">The Visual SD experience</h2>
-            <!-- EDIT: Describe your final high-fidelity screens and key features -->
-            <p>
-              Showcase your polished high-fidelity UI screens and explain how each design choice solves the original user problem.
-            </p>
-            <div class="cs-figure-placeholder cs-figure-wide">
-              <!-- EDIT: Replace with <img src="images/visual-sd-final.png" alt="Visual SD final screens" /> -->
-              <strong>Final High-Fidelity Showcase</strong>
-              <span style="margin-top: 0.25rem;">Full-width Figma prototype or screen spread</span>
-            </div>
-            <div class="cs-callout-grid">
-              <div class="cs-callout-card">
-                <h4>Key Feature 01</h4>
-                <p>Explain a core interaction or UI pattern you designed for Visual SD.</p>
-              </div>
-              <div class="cs-callout-card">
-                <h4>Key Feature 02</h4>
-                <p>Explain a second standout feature and how it improves usability.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- 05 / Outcomes & Reflection -->
-          <div class="cs-section">
-            <p class="cs-section-num">05 / Outcomes &amp; Reflection</p>
-            <h2 class="cs-section-title">Impact &amp; what I'd explore next</h2>
-            <!-- EDIT: Share results, feedback, and personal reflections -->
-            <p>
-              For the future: 
-Spend more time with real users in the research testing process
-Create a lot of prototypes
-Reach out for feedback!
-Constraints: implementation & hand-off process
-
-            </p>
-          </div>
-        </div>
-
-        <!-- Bottom Case Study Navigation -->
-        <div class="cs-bottom-nav">
-          <a href="#projects" class="btn-subtle" data-nav="projects">← Back to Projects</a>
-          <a href="#about" class="btn-subtle" data-nav="about">About Me →</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ========================================================================
-       MINIMAL FOOTER
-       ======================================================================== -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-left">
-        <span>&copy; <span id="currentYear">2026</span> Isabelle Wu</span>
-        <span class="status-pill">
-          <span class="status-dot" aria-hidden="true"></span>
-          San Diego, CA
-        </span>
-      </div>
-      <!-- EDIT: Update footer links -->
-      <div class="footer-links">
-        <a href="mailto:isabelle.wu@example.com">Email</a>
-        <a href="https://linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="https://github.com/isabelllewu" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ========================================================================
-       LIGHTWEIGHT VANILLA JS — SPA TAB ROUTING & MOBILE MENU
-       Supports URL hashes (#home, #projects, #about, #visual-sd) so browser
-       Back/Forward buttons work seamlessly on GitHub Pages.
-       ======================================================================== -->
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      try {
-        const VALID_VIEWS = ['home', 'projects', 'about', 'visual-sd'];
-        let previousTab = 'home';
-
-        const yearEl = document.getElementById('currentYear');
-        if (yearEl) {
-          yearEl.textContent = new Date().getFullYear();
-        }
-
-        const navToggle = document.getElementById('navToggle');
-        const mobileMenu = document.getElementById('mobileMenu');
-        const iconOpen = document.getElementById('iconOpen');
-        const iconClose = document.getElementById('iconClose');
-
-        function setMobileMenu(isOpen) {
-          if (!navToggle || !mobileMenu) return;
-          mobileMenu.classList.toggle('is-open', isOpen);
-          navToggle.setAttribute('aria-expanded', String(isOpen));
-          if (iconOpen && iconClose) {
-            iconOpen.style.display = isOpen ? 'none' : 'block';
-            iconClose.style.display = isOpen ? 'block' : 'none';
-          }
-        }
-
-        if (navToggle) {
-          navToggle.addEventListener('click', function () {
-            setMobileMenu(!mobileMenu.classList.contains('is-open'));
-          });
-        }
-
-        document.addEventListener('keydown', function (event) {
-          if (event.key === 'Escape' && mobileMenu && mobileMenu.classList.contains('is-open')) {
-            setMobileMenu(false);
-            navToggle.focus();
-          }
-        });
-
-        /* Render active tab view based on route key */
-        function renderView(viewName) {
-          const target = VALID_VIEWS.includes(viewName) ? viewName : 'home';
-
-          // Track the last non-case-study tab so the "← Back" button returns naturally
-          const currentActive = document.querySelector('.tab-view.is-active');
-          if (currentActive) {
-            const currentId = currentActive.id.replace('view-', '');
-            if (currentId !== 'visual-sd' && currentId !== target) {
-              previousTab = currentId;
-            }
-          }
-
-          // Toggle tab views
-          VALID_VIEWS.forEach(function (name) {
-            const el = document.getElementById('view-' + name);
-            if (el) {
-              el.classList.toggle('is-active', name === target);
-            }
-          });
-
-          // Highlight active nav item (highlight Projects when viewing Visual SD)
-          const activeNavKey = target === 'visual-sd' ? 'projects' : target;
-          document.querySelectorAll('[data-nav]').forEach(function (link) {
-            if (link.classList.contains('brand-link')) return;
-            const navKey = link.getAttribute('data-nav');
-            if (link.classList.contains('nav-link') || link.closest('.mobile-menu')) {
-              link.classList.toggle('is-active', navKey === activeNavKey);
-            }
-          });
-
-          setMobileMenu(false);
-          window.scrollTo({ top: 0, behavior: 'instant' });
-        }
-
-        function syncFromHash() {
-          const rawHash = window.location.hash.replace('#', '').trim().toLowerCase();
-          renderView(VALID_VIEWS.includes(rawHash) ? rawHash : 'home');
-        }
-
-        // Handle clicks on internal tab links
-        document.querySelectorAll('[data-nav]').forEach(function (link) {
-          link.addEventListener('click', function (event) {
-            const target = link.getAttribute('data-nav');
-            if (!VALID_VIEWS.includes(target)) return;
-            event.preventDefault();
-            if (window.location.hash !== '#' + target) {
-              window.location.hash = target;
-            } else {
-              renderView(target);
-            }
-          });
-        });
-
-        // Case Study "← Back" button
-        const backBtn = document.getElementById('caseStudyBackBtn');
-        if (backBtn) {
-          backBtn.addEventListener('click', function () {
-            const fallback = previousTab === 'home' ? 'home' : 'projects';
-            window.location.hash = fallback;
-          });
-        }
-
-        // Listen for browser Back/Forward hash changes
-        window.addEventListener('hashchange', syncFromHash);
-
-        // Initial load
-        syncFromHash();
-      } catch (error) {
-        console.error('Navigation error:', error);
-      }
-    });
-  </script>
-</body>
-</html>
+    .featured-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      line-height:
