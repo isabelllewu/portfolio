@@ -369,4 +369,892 @@
       font-weight: 700;
       color: var(--white);
       letter-spacing: -0.02em;
-      line-height:
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+
+    .featured-lead {
+      font-size: 0.96rem;
+      color: var(--text);
+      font-weight: 400;
+      margin-bottom: 0.75rem;
+      line-height: 1.6;
+    }
+
+    .featured-desc {
+      font-size: 0.88rem;
+      color: var(--text-dim);
+      font-weight: 300;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .featured-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      padding: 1rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .featured-meta-label {
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 0.2rem;
+    }
+
+    .featured-meta-value {
+      font-size: 0.82rem;
+      color: var(--white);
+      font-weight: 400;
+    }
+
+    .featured-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .featured-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.55rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-hover);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      transition: border-color var(--ease), color var(--ease), background var(--ease);
+    }
+
+    .featured-cta-arrow { transition: transform var(--ease); }
+
+    /* ════════════════════════════════
+       PROJECT CARDS GRIDS
+    ════════════════════════════════ */
+    .figma-grid {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding: 0 20px 36px;
+    }
+
+    .web-grid {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      padding: 0 20px 72px;
+    }
+
+    .figma-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      transition: border-color var(--ease), transform var(--ease), box-shadow var(--ease);
+    }
+
+    .figma-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.35), 0 0 0 1px var(--border-hover);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .figma-card:hover .figma-arrow   { transform: translate(3px,-3px); opacity: 1; }
+    .figma-card:hover .figma-overlay { opacity: 1; }
+    .figma-card:hover .figma-thumb   { transform: scale(1.04); filter: brightness(1); }
+
+    .figma-preview {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .figma-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform var(--ease), filter var(--ease);
+      filter: brightness(0.9);
+    }
+
+    .figma-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(157,180,192,0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity var(--ease);
+    }
+
+    .figma-badge {
+      background: rgba(17,18,19,0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-hover);
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    .figma-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .figma-card-body {
+      padding: 1.1rem 1.25rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      flex: 1;
+    }
+
+    .figma-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .figma-card-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.35;
+      letter-spacing: 0.02em;
+    }
+
+    .figma-arrow {
+      flex-shrink: 0;
+      font-size: 15px;
+      color: var(--accent);
+      transition: transform var(--ease), opacity var(--ease);
+      opacity: 0.4;
+      margin-top: 2px;
+    }
+
+    .figma-card-desc {
+      font-size: 13px;
+      color: var(--text-dim);
+      line-height: 1.6;
+      font-weight: 300;
+      margin: 0;
+    }
+
+    .figma-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 0.5rem;
+    }
+
+    .figma-tag {
+      font-size: 11px;
+      font-weight: 400;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      letter-spacing: 0.04em;
+    }
+
+    .figma-tag.purple {
+      background: var(--purple-light);
+      border-color: rgba(162,89,255,0.25);
+      color: #c49aff;
+    }
+
+    .figma-tag.accent {
+      background: var(--accent-dim);
+      border-color: rgba(157,180,192,0.25);
+      color: var(--accent);
+    }
+
+    /* ════════════════════════════════
+       SUB-VIEWS (ABOUT, MORE, CASE STUDIES)
+    ════════════════════════════════ */
+    .subpage-shell {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: calc(var(--nav-height) + 3.5rem) 24px 88px;
+    }
+
+    .subpage-shell.wide {
+      max-width: 1300px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      text-decoration: none;
+      margin-bottom: 2rem;
+      transition: color var(--ease);
+    }
+
+    .back-link:hover {
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .subpage-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .subpage-subtitle {
+      font-size: 1.05rem;
+      color: var(--text);
+      font-weight: 300;
+      max-width: 680px;
+      margin-bottom: 2rem;
+    }
+
+    .case-hero-img {
+      width: 100%;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      margin: 2rem 0 2.5rem;
+      display: block;
+    }
+
+    .case-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      padding: 1.25rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.5rem;
+    }
+
+    .case-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .case-section h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.85rem;
+    }
+
+    .case-section p {
+      font-size: 0.94rem;
+      color: var(--text);
+      font-weight: 300;
+      margin-bottom: 0.75rem;
+    }
+
+    .case-section p:last-child { margin-bottom: 0; }
+
+    .dropin-slot {
+      border: 1px dashed var(--border-hover);
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      color: var(--text-dim);
+      font-size: 0.88rem;
+      margin-top: 1rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 1rem;
+    }
+
+    /* ════════════════════════════════
+       REVEAL & FOOTER
+    ════════════════════════════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 3rem;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 300;
+      color: var(--text-dim);
+      letter-spacing: 0.06em;
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ════════════════════════════════
+       RESPONSIVE
+    ════════════════════════════════ */
+    @media (max-width: 960px) {
+      .featured-card,
+      .about-grid { grid-template-columns: 1fr; }
+      .featured-preview { min-height: 260px; aspect-ratio: 16 / 10; }
+      .featured-body { padding: 1.6rem; }
+      .figma-grid,
+      .web-grid { grid-template-columns: 1fr; padding-left: 16px; padding-right: 16px; }
+      .featured-wrap { padding: 0 16px 28px; }
+      #grad1 { padding: calc(var(--nav-height) + 3rem) 1.5rem 3rem; }
+      .navbar-style { padding: 0.5rem 1.5rem; }
+      .hero-blob { display: none; }
+      .case-meta-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      #grad1 h1 { font-size: 2.8rem; }
+      .featured-meta { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════
+       SINGLE-FILE NAVBAR
+  ══════════════════════════════ -->
+  <div class="navbar-container">
+    <nav class="navbar fixed-top navbar-expand-lg navbar-dark navbar-style">
+      <a class="navbar-brand" href="#home"></a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#mainNav"
+        aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ml-auto">
+          <li class="navbar-item"><a href="#home" class="nav-link active" data-nav="home">Home</a></li>
+          <li class="navbar-item"><a href="#about" class="nav-link" data-nav="about">About</a></li>
+          <li class="navbar-item"><a href="#more" class="nav-link" data-nav="more">More</a></li>
+          <li class="navbar-item"><a href="https://drive.google.com/file/d/1rFc9STaBtEEP-4EJWbepG_VdhexT99zh/view?usp=sharing" target="_blank" rel="noopener" class="nav-link">Resume</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+
+    <!-- ══════════════════════════════════════════════
+         VIEW 1: HOME
+    ══════════════════════════════════════════════ -->
+    <section id="view-home" class="page-view active">
+
+      <section id="grad1">
+        <svg class="hero-blob" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+          <path d="M320,160 C360,210 370,280 310,330 C250,380 160,370 110,310 C60,250 80,150 140,100 C200,50 280,110 320,160Z" fill="none" stroke="#9db4c0" stroke-width="1.5"/>
+          <path d="M300,180 C330,220 335,270 285,310 C235,350 165,340 125,290 C85,240 105,170 155,130 C205,90 270,140 300,180Z" fill="none" stroke="#9db4c0" stroke-width="0.8" opacity="0.5"/>
+        </svg>
+
+        <div class="hero-content">
+          <div class="hero-eyebrow">UI/UX Designer</div>
+          <h1>Isabelle<br>Wu</h1>
+          <p class="header">Hi! I'm currently a UC San Diego student studying Human Computer Interaction and Machine Learning! I'm passionate about the intersection of design and technology, trying to create inclusive and unique user experiences!</p>
+          <div class="hero-line"></div>
+        </div>
+      </section>
+
+      <!-- Featured Case Study -->
+      <div class="section-label reveal">
+        <div class="section-label-left">
+          <span>Featured Case Study</span>
+          <div class="section-label-line"></div>
+        </div>
+      </div>
+
+      <div class="featured-wrap">
+        <a class="featured-card reveal" href="#footprint">
+          <div class="featured-preview">
+            <img class="figma-thumb" src="files/footprint.png" alt="Footprint mobile app case study preview">
+            <div class="figma-overlay">
+              <div class="figma-badge"><span class="figma-dot"></span> View Case Study</div>
+            </div>
+          </div>
+
+          <div class="featured-body">
+            <div>
+              <div class="featured-kicker">Main Case · Mobile App · 2026</div>
+              <h2 class="featured-title">Footprint</h2>
+              <p class="featured-lead">A climate action tracker designed to make sustainability personal.</p>
+              <p class="featured-desc">Designed across the full solo product lifecycle—from competitive audit to interactive prototype—to help everyday people understand and reduce their carbon footprint in a way that feels motivating rather than overwhelming.</p>
+            </div>
+
+            <div class="featured-meta">
+              <div>
+                <div class="featured-meta-label">Role</div>
+                <div class="featured-meta-value">Designer</div>
+              </div>
+              <div>
+                <div class="featured-meta-label">Platform</div>
+                <div class="featured-meta-value">iOS &amp; Android</div>
+              </div>
+              <div>
+                <div class="featured-meta-label">Tools</div>
+                <div class="featured-meta-value">Figma · Prototyping</div>
+              </div>
+            </div>
+
+            <div class="featured-footer">
+              <div class="figma-tags" style="margin-top: 0; padding-top: 0;">
+                <span class="figma-tag purple">Figma</span>
+                <span class="figma-tag accent">Case Study</span>
+                <span class="figma-tag">Mobile App</span>
+              </div>
+              <span class="featured-cta">
+                Read Case Study <span class="featured-cta-arrow">↗</span>
+              </span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- More Design Work -->
+      <div class="section-label reveal">
+        <div class="section-label-left">
+          <span>More Design Work</span>
+          <div class="section-label-line"></div>
+        </div>
+      </div>
+
+      <div class="figma-grid">
+        <a class="figma-card reveal" href="#visual-sd">
+          <div class="figma-preview">
+            <img class="figma-thumb" src="files/visual-sd.png" alt="Visual SD preview">
+            <div class="figma-overlay">
+              <div class="figma-badge"><span class="figma-dot"></span> View Case Study</div>
+            </div>
+          </div>
+          <div class="figma-card-body">
+            <div class="figma-card-top">
+              <span class="figma-card-title">Visual SD</span>
+              <span class="figma-arrow">↗</span>
+            </div>
+            <p class="figma-card-desc">A website redesign for a North Park art studio, built around events and sign-ups.</p>
+            <div class="figma-tags">
+              <span class="figma-tag purple">Figma</span>
+              <span class="figma-tag accent">Case Study</span>
+              <span class="figma-tag">UX Research</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="figma-card reveal" href="https://www.figma.com/proto/BqcznQYKyTmj6sSxYizTYq/Mylo?node-id=38-480&t=DTQLNB0XV6osBdUS-1" target="_blank" rel="noopener">
+          <div class="figma-preview">
+            <img class="figma-thumb" src="files/mylo.png" alt="Mylo preview">
+            <div class="figma-overlay">
+              <div class="figma-badge"><span class="figma-dot"></span> Open in Figma</div>
+            </div>
+          </div>
+          <div class="figma-card-body">
+            <div class="figma-card-top">
+              <span class="figma-card-title">Mylo</span>
+              <span class="figma-arrow">↗</span>
+            </div>
+            <p class="figma-card-desc">A mobile app created for the Figma Design-a-thon, helping people understand neuroplasticity.</p>
+            <div class="figma-tags">
+              <span class="figma-tag purple">FigJam</span>
+              <span class="figma-tag">Mobile</span>
+              <span class="figma-tag">UI Design</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="figma-card reveal" href="https://www.figma.com/proto/8MGovNhsBZMccYA8q0vsWo/WuFigmaLab?node-id=2-56&p=f&t=EnICHwTrABZeBog2-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A6&show-proto-sidebar=1" target="_blank" rel="noopener">
+          <div class="figma-preview">
+            <img class="figma-thumb" src="files/zenn.png" alt="Zenn preview">
+            <div class="figma-overlay">
+              <div class="figma-badge"><span class="figma-dot"></span> Open in Figma</div>
+            </div>
+          </div>
+          <div class="figma-card-body">
+            <div class="figma-card-top">
+              <span class="figma-card-title">Zenn</span>
+              <span class="figma-arrow">↗</span>
+            </div>
+            <p class="figma-card-desc">A health app prototype created in COGS3.</p>
+            <div class="figma-tags">
+              <span class="figma-tag purple">Figma</span>
+              <span class="figma-tag">Mobile</span>
+              <span class="figma-tag">Prototyping</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- COGS3 Web Projects -->
+      <div class="section-label reveal">
+        <div class="section-label-left">
+          <span>COGS3 Web Projects</span>
+          <div class="section-label-line"></div>
+        </div>
+        <a class="section-more-link" href="#more">View Art &amp; More →</a>
+      </div>
+
+      <div class="web-grid">
+        <a class="figma-card reveal" href="Lab03_studyBuddy/WuLab3.html" target="_blank" rel="noopener">
+          <div class="figma-preview">
+            <img class="figma-thumb" src="files/studybuddypreview.png" alt="Study Buddy preview">
+            <div class="figma-overlay">
+              <div class="figma-badge"><span class="figma-dot"></span> View Project</div>
+            </div>
+          </div>
+          <div class="figma-card-body">
+            <div class="figma-card-top">
+              <span class="figma-card-title">Study Buddy Website</span>
+              <span class="figma-arrow">↗</span>
+            </div>
+            <p class="figma-card-desc">A website to pair tutors &amp; learners together.</p>
+            <div class="figma-tags">
+              <span class="figma-tag accent">HTML</span>
+              <span class="figma-tag">CSS</span>
+              <span class="figma-tag">Web</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="figma-card reveal" href="Lab06_dice_wedding/weddingPlanner/weddingPlanner_index.html" target="_blank" rel="noopener">
+          <div class="figma-preview">
+            <img class="figma-thumb" src="files/weddingplanner.png" alt="Wedding Planner preview">
+            <div class="figma-overlay">
+              <div class="figma-badge"><span class="figma-dot"></span> View Project</div>
+            </div>
+          </div>
+          <div class="figma-card-body">
+            <div class="figma-card-top">
+              <span class="figma-card-title">Wedding Planner Website</span>
+              <span class="figma-arrow">↗</span>
+            </div>
+            <p class="figma-card-desc">Helping people plan their dream weddings.</p>
+            <div class="figma-tags">
+              <span class="figma-tag accent">JavaScript</span>
+              <span class="figma-tag">HTML</span>
+              <span class="figma-tag">Web</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         VIEW 2: FOOTPRINT CASE STUDY
+    ══════════════════════════════════════════════ -->
+    <section id="view-footprint" class="page-view">
+      <div class="subpage-shell">
+        <a href="#home" class="back-link">← Back to Work</a>
+        <div class="featured-kicker">Featured Case Study · Mobile App · 2026</div>
+        <h1 class="subpage-title">Footprint</h1>
+        <p class="subpage-subtitle">A climate action tracker designed to make sustainability personal.</p>
+
+        <div class="case-meta-grid">
+          <div>
+            <div class="featured-meta-label">Role</div>
+            <div class="featured-meta-value">Designer</div>
+          </div>
+          <div>
+            <div class="featured-meta-label">Platform</div>
+            <div class="featured-meta-value">iOS &amp; Android</div>
+          </div>
+          <div>
+            <div class="featured-meta-label">Tools</div>
+            <div class="featured-meta-value">Figma · Prototyping</div>
+          </div>
+          <div>
+            <div class="featured-meta-label">Year</div>
+            <div class="featured-meta-value">2026</div>
+          </div>
+        </div>
+
+        <img class="case-hero-img" src="files/footprint.png" alt="Footprint app screens">
+
+        <div class="case-section">
+          <h2>Overview</h2>
+          <p>Designed across the full solo product lifecycle—from competitive audit to interactive prototype—to help everyday people understand and reduce their carbon footprint in a way that feels motivating rather than overwhelming.</p>
+        </div>
+
+        <!-- PASTE YOUR REMAINING case-study-footprint.html SECTIONS HERE -->
+        <div class="case-section">
+          <h2>Research, Design Process &amp; Prototype</h2>
+          <div class="dropin-slot">
+            Paste your full <code>case-study-footprint.html</code> body sections (Problem, Competitive Audit, User Flows, Wireframes, Final Designs, Prototype embed, and Reflection) here.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         VIEW 3: VISUAL SD CASE STUDY
+    ══════════════════════════════════════════════ -->
+    <section id="view-visual-sd" class="page-view">
+      <div class="subpage-shell">
+        <a href="#home" class="back-link">← Back to Work</a>
+        <div class="featured-kicker">Case Study · Website Redesign</div>
+        <h1 class="subpage-title">Visual SD</h1>
+        <p class="subpage-subtitle">A website redesign for a North Park art studio, built around events and sign-ups.</p>
+
+        <div class="case-meta-grid">
+          <div>
+            <div class="featured-meta-label">Role</div>
+            <div class="featured-meta-value">UI/UX Designer</div>
+          </div>
+          <div>
+            <div class="featured-meta-label">Focus</div>
+            <div class="featured-meta-value">Events &amp; Sign-ups</div>
+          </div>
+          <div>
+            <div class="featured-meta-label">Tools</div>
+            <div class="featured-meta-value">Figma · UX Research</div>
+          </div>
+          <div>
+            <div class="featured-meta-label">Type</div>
+            <div class="featured-meta-value">Web Redesign</div>
+          </div>
+        </div>
+
+        <img class="case-hero-img" src="files/visual-sd.png" alt="Visual SD redesign preview">
+
+        <!-- PASTE YOUR case-study-visual-sd.html SECTIONS HERE -->
+        <div class="case-section">
+          <h2>Case Study Details</h2>
+          <div class="dropin-slot">
+            Paste your full <code>case-study-visual-sd.html</code> body sections here.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         VIEW 4: ABOUT
+    ══════════════════════════════════════════════ -->
+    <section id="view-about" class="page-view">
+      <div class="subpage-shell">
+        <a href="#home" class="back-link">← Back to Home</a>
+        <div class="hero-eyebrow">About</div>
+        <h1 class="subpage-title">Isabelle Wu</h1>
+
+        <div class="about-grid">
+          <div class="case-section">
+            <h2>Background</h2>
+            <p>Hi! I'm currently a UC San Diego student studying Human Computer Interaction and Machine Learning. I'm passionate about the intersection of design and technology, creating inclusive and unique user experiences.</p>
+
+            <!-- PASTE YOUR REMAINING about.html BIO & LINKS HERE -->
+            <div class="dropin-slot">
+              Paste your additional <code>about.html</code> paragraphs, experience details, and contact links here.
+            </div>
+          </div>
+
+          <div class="case-section">
+            <h2>Focus Areas</h2>
+            <div class="pill-row">
+              <span class="figma-tag accent">Human-Computer Interaction</span>
+              <span class="figma-tag accent">Machine Learning</span>
+              <span class="figma-tag purple">UI/UX Design</span>
+              <span class="figma-tag purple">Figma Prototyping</span>
+              <span class="figma-tag">UX Research</span>
+              <span class="figma-tag">Web Development</span>
+            </div>
+
+            <!-- PASTE YOUR PROFILE PHOTO FROM about.html HERE -->
+            <div class="dropin-slot">
+              Optional: Paste your profile image <code>&lt;img&gt;</code> from <code>about.html</code> here.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         VIEW 5: MORE (WEB PROJECTS & ARTWORK)
+    ══════════════════════════════════════════════ -->
+    <section id="view-more" class="page-view">
+      <div class="subpage-shell wide">
+        <a href="#home" class="back-link">← Back to Home</a>
+        <div class="hero-eyebrow">Archive</div>
+        <h1 class="subpage-title">Web Projects &amp; Artwork</h1>
+        <p class="subpage-subtitle">Coursework web projects from COGS3 alongside personal visual artwork.</p>
+
+        <div class="section-label" style="padding-left: 0; padding-right: 0;">
+          <div class="section-label-left">
+            <span>COGS3 Web Projects</span>
+            <div class="section-label-line"></div>
+          </div>
+        </div>
+
+        <div class="web-grid" style="padding: 0 0 48px;">
+          <a class="figma-card" href="Lab03_studyBuddy/WuLab3.html" target="_blank" rel="noopener">
+            <div class="figma-preview">
+              <img class="figma-thumb" src="files/studybuddypreview.png" alt="Study Buddy preview">
+              <div class="figma-overlay">
+                <div class="figma-badge"><span class="figma-dot"></span> View Project</div>
+              </div>
+            </div>
+            <div class="figma-card-body">
+              <div class="figma-card-top">
+                <span class="figma-card-title">Study Buddy Website</span>
+                <span class="figma-arrow">↗</span>
+              </div>
+              <p class="figma-card-desc">A website to pair tutors &amp; learners together.</p>
+              <div class="figma-tags">
+                <span class="figma-tag accent">HTML</span>
+                <span class="figma-tag">CSS</span>
+                <span class="figma-tag">Web</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="figma-card" href="Lab06_dice_wedding/weddingPlanner/weddingPlanner_index.html" target="_blank" rel="noopener">
+            <div class="figma-preview">
+              <img class="figma-thumb" src="files/weddingplanner.png" alt="Wedding Planner preview">
+              <div class="figma-overlay">
+                <div class="figma-badge"><span class="figma-dot"></span> View Project</div>
+              </div>
+            </div>
+            <div class="figma-card-body">
+              <div class="figma-card-top">
+                <span class="figma-card-title">Wedding Planner Website</span>
+                <span class="figma-arrow">↗</span>
+              </div>
+              <p class="figma-card-desc">Helping people plan their dream weddings.</p>
+              <div class="figma-tags">
+                <span class="figma-tag accent">JavaScript</span>
+                <span class="figma-tag">HTML</span>
+                <span class="figma-tag">Web</span>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="section-label" style="padding-left: 0; padding-right: 0;">
+          <div class="section-label-left">
+            <span>Artwork</span>
+            <div class="section-label-line"></div>
+          </div>
+        </div>
+
+        <!-- PASTE YOUR ARTWORK GALLERY FROM projects.html HERE -->
+        <div class="case-section">
+          <div class="dropin-slot" style="margin-top: 0;">
+            Paste your artwork cards/images from <code>projects.html</code> here.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="footer">
+    I'm glad you're here. Explore the other tabs to learn more.
+  </footer>
+
+  <script>
+    const VALID_VIEWS = ['home', 'about', 'more', 'footprint', 'visual-sd'];
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    function observeReveals(container) {
+      container.querySelectorAll('.reveal').forEach(el => {
+        if (!el.classList.contains('visible')) {
+          observer.observe(el);
+        }
+      });
+    }
+
+    function showView(rawHash) {
+      const target = (rawHash || '#home').replace('#', '').trim();
+      const viewName = VALID_VIEWS.includes(target) ? target : 'home';
+
+      // Switch visible section
+      document.querySelectorAll('.page-view').forEach(section => {
+        section.classList.toggle('active', section.id === `view-${viewName}`);
+      });
+
+      // Highlight matching nav link (case studies highlight Home)
+      const activeNav = (viewName === 'footprint' || viewName === 'visual-sd') ? 'home' : viewName;
+      document.querySelectorAll('.nav-link[data-nav]').forEach(link => {
+        link.classList.toggle('active', link.dataset.nav === activeNav);
+      });
+
+      // Collapse mobile menu if open
+      if (window.jQuery && $('#mainNav').hasClass('show')) {
+        $('#mainNav').collapse('hide');
+      }
+
+      // Scroll to top & observe reveal elements in active view
+      window.scrollTo(0, 0);
+      const activeSection = document.getElementById(`view-${viewName}`);
+      if (activeSection) observeReveals(activeSection);
+    }
+
+    window.addEventListener('hashchange', () => showView(window.location.hash));
+    window.addEventListener('DOMContentLoaded', () => showView(window.location.hash));
+  </script>
+
+</body>
+</html>
