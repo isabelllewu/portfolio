@@ -260,6 +260,11 @@
       overflow: hidden;
     }
 
+    /* Taller portrait ratio for the 3-column charcoal works */
+    .proj-grid-3 .proj-preview {
+      aspect-ratio: 3 / 4;
+    }
+
     .proj-thumb {
       position: relative;
       z-index: 1;
@@ -564,7 +569,7 @@
     <div class="page-hero">
       <div class="hero-eyebrow">More Work</div>
       <h1>Selected<br>Works</h1>
-      <p>A collection of web projects, traditional artworks, charcoal studies, and mixed media explorations.</p>
+      <p>A collection of web projects, mixed media explorations, charcoal studies, and traditional artworks.</p>
     </div>
 
     <!-- COGS3 WEB PROJECTS -->
@@ -621,10 +626,10 @@
       </a>
     </div>
 
-    <!-- TRADITIONAL ARTWORKS -->
+    <!-- MIXED MEDIA -->
     <div class="section-label">
       <div class="section-label-left">
-        <span>Traditional Artworks</span>
+        <span>Mixed Media</span>
         <div class="section-label-line"></div>
       </div>
     </div>
@@ -633,7 +638,7 @@
       <div class="proj-card" data-title="Self-Portrait">
         <div class="proj-preview">
           <img class="proj-thumb" src="files/selfportrait.png" alt="Self-portrait" onerror="this.style.display='none'">
-          <div class="proj-placeholder placeholder-art"></div>
+          <div class="proj-placeholder placeholder-mixed"></div>
           <div class="proj-overlay">
             <div class="proj-badge"><span class="proj-dot"></span> View</div>
           </div>
@@ -650,42 +655,45 @@
         </div>
       </div>
 
-      <div class="proj-card" data-title="Pots &amp; Pans" data-award="Scholastic Art Awards · Silver Key (2024)">
+      <div class="proj-card" data-title="Bathroom in 2050" data-award="Scholastic Art Awards · Regional Gold Key (2025)">
         <div class="proj-preview">
-          <img class="proj-thumb" src="files/Compost.jpg" alt="Pots and Pans" onerror="this.style.display='none'">
-          <div class="proj-placeholder placeholder-art"></div>
+          <img class="proj-thumb" src="files/bathroomin2050.png" alt="Bathroom in 2050" onerror="this.style.display='none'">
+          <div class="proj-placeholder placeholder-mixed"></div>
           <div class="proj-overlay">
             <div class="proj-badge"><span class="proj-dot"></span> View</div>
           </div>
         </div>
         <div class="proj-card-body">
           <div class="proj-card-top">
-            <span class="proj-card-title">Pots &amp; Pans</span>
+            <span class="proj-card-title">Bathroom in 2050</span>
           </div>
-          <span class="art-award award-silver">Scholastic Silver Key · 2024</span>
-          <p class="proj-card-desc">The state of my kitchen — made with color pencils.</p>
+          <span class="art-award award-gold">Scholastic Regional Gold Key · 2025</span>
+          <p class="proj-card-desc">Made on cardboard with hot glue and color pencil.</p>
           <div class="proj-tags">
+            <span class="proj-tag">Cardboard</span>
+            <span class="proj-tag">Hot Glue</span>
             <span class="proj-tag">Color Pencil</span>
           </div>
         </div>
       </div>
 
-      <div class="proj-card" data-title="The Girl at the Museum">
+      <div class="proj-card" data-title="Happy Chinese New Year">
         <div class="proj-preview">
-          <img class="proj-thumb" src="files/TheGirlAttheMuseum.jpg" alt="The Girl at the Museum" onerror="this.style.display='none'">
-          <div class="proj-placeholder placeholder-art"></div>
+          <img class="proj-thumb" src="files/HappyChineseNewYear.jpg" alt="Happy Chinese New Year" onerror="this.style.display='none'">
+          <div class="proj-placeholder placeholder-mixed"></div>
           <div class="proj-overlay">
             <div class="proj-badge"><span class="proj-dot"></span> View</div>
           </div>
         </div>
         <div class="proj-card-body">
           <div class="proj-card-top">
-            <span class="proj-card-title">The Girl at the Museum</span>
+            <span class="proj-card-title">Happy Chinese New Year</span>
           </div>
-          <p class="proj-card-desc">A dystopian world where plants no longer exist, only fossilized in museums.</p>
+          <p class="proj-card-desc">Made with hot glue, watercolor, and color pencil.</p>
           <div class="proj-tags">
-            <span class="proj-tag purple">Procreate</span>
-            <span class="proj-tag">Digital</span>
+            <span class="proj-tag">Watercolor</span>
+            <span class="proj-tag">Hot Glue</span>
+            <span class="proj-tag">Color Pencil</span>
           </div>
         </div>
       </div>
@@ -762,54 +770,51 @@
       </div>
     </div>
 
-    <!-- MIXED MEDIA -->
+    <!-- TRADITIONAL ARTWORKS -->
     <div class="section-label">
       <div class="section-label-left">
-        <span>Mixed Media</span>
+        <span>Traditional Artworks</span>
         <div class="section-label-line"></div>
       </div>
     </div>
 
     <div class="proj-grid">
-      <div class="proj-card" data-title="Bathroom in 2050" data-award="Scholastic Art Awards · Regional Gold Key (2025)">
+      <div class="proj-card" data-title="Pots &amp; Pans" data-award="Scholastic Art Awards · Silver Key (2024)">
         <div class="proj-preview">
-          <img class="proj-thumb" src="files/bathroomin2050.png" alt="Bathroom in 2050" onerror="this.style.display='none'">
-          <div class="proj-placeholder placeholder-mixed"></div>
+          <img class="proj-thumb" src="files/Compost.jpg" alt="Pots and Pans" onerror="this.style.display='none'">
+          <div class="proj-placeholder placeholder-art"></div>
           <div class="proj-overlay">
             <div class="proj-badge"><span class="proj-dot"></span> View</div>
           </div>
         </div>
         <div class="proj-card-body">
           <div class="proj-card-top">
-            <span class="proj-card-title">Bathroom in 2050</span>
+            <span class="proj-card-title">Pots &amp; Pans</span>
           </div>
-          <span class="art-award award-gold">Scholastic Regional Gold Key · 2025</span>
-          <p class="proj-card-desc">Made on cardboard with hot glue and color pencil.</p>
+          <span class="art-award award-silver">Scholastic Silver Key · 2024</span>
+          <p class="proj-card-desc">The state of my kitchen — made with color pencils.</p>
           <div class="proj-tags">
-            <span class="proj-tag">Cardboard</span>
-            <span class="proj-tag">Hot Glue</span>
             <span class="proj-tag">Color Pencil</span>
           </div>
         </div>
       </div>
 
-      <div class="proj-card" data-title="Happy Chinese New Year">
+      <div class="proj-card" data-title="The Girl at the Museum">
         <div class="proj-preview">
-          <img class="proj-thumb" src="files/HappyChineseNewYear.jpg" alt="Happy Chinese New Year" onerror="this.style.display='none'">
-          <div class="proj-placeholder placeholder-mixed"></div>
+          <img class="proj-thumb" src="files/TheGirlAttheMuseum.jpg" alt="The Girl at the Museum" onerror="this.style.display='none'">
+          <div class="proj-placeholder placeholder-art"></div>
           <div class="proj-overlay">
             <div class="proj-badge"><span class="proj-dot"></span> View</div>
           </div>
         </div>
         <div class="proj-card-body">
           <div class="proj-card-top">
-            <span class="proj-card-title">Happy Chinese New Year</span>
+            <span class="proj-card-title">The Girl at the Museum</span>
           </div>
-          <p class="proj-card-desc">Made with hot glue, watercolor, and color pencil.</p>
+          <p class="proj-card-desc">A dystopian world where plants no longer exist, only fossilized in museums.</p>
           <div class="proj-tags">
-            <span class="proj-tag">Watercolor</span>
-            <span class="proj-tag">Hot Glue</span>
-            <span class="proj-tag">Color Pencil</span>
+            <span class="proj-tag purple">Procreate</span>
+            <span class="proj-tag">Digital</span>
           </div>
         </div>
       </div>
