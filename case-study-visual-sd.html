@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visual SD Website Redesign — Isabelle Wu</title>
+  <meta name="description" content="Case study: redesigning the website for Visual SD, a North Park art studio and supply shop, into a simple hub for events, sign-ups and shopping.">
+  <link rel="icon" type="image/png" href="files/logo.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg:           #111213;
+      --surface:      #181a1b;
+      --card:         #1e2022;
+      --border:       #2a2d30;
+      --border-hover: #3d4145;
+
+      --text:         #c8cdd2;
+      --text-dim:     #6b7278;
+      --text-muted:   #8b929a;
+      --white:        #eef0f2;
+
+      --accent:       #9db4c0;
+      --accent-dim:   rgba(157,180,192,0.12);
+
+      --purple:       #a259ff;
+      --purple-light: rgba(162,89,255,0.12);
+
+      --radius:       14px;
+      --ease:         0.22s cubic-bezier(0.4,0,0.2,1);
+      --nav-height:   64px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    }
+
+    main { flex: 1; }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    /* NAV (matches index.html) */
+    .site-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(17,18,19,0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      min-height: var(--nav-height);
+      padding: 0 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .nav-brand {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      padding: 1rem 0;
+    }
+
+    .nav-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--white);
+      padding: 0.4rem 0.7rem;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .nav-link {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      padding: 0.4rem 1rem;
+      text-decoration: none;
+      position: relative;
+      transition: color var(--ease);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 1rem; right: 1rem;
+      height: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transition: transform var(--ease);
+      transform-origin: left;
+    }
+
+    .nav-link:hover,
+    .nav-link.active { color: var(--white); }
+    .nav-link:hover::after,
+    .nav-link.active::after { transform: scaleX(1); }
+
+    /* CASE STUDY HERO */
+    .cs-hero-band {
+      position: relative;
+      padding: calc(var(--nav-height) + 3.25rem) 3rem 3.5rem;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .cs-hero-band::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 55% 65% at 80% 20%, rgba(157,180,192,0.07) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 60% at 15% 80%, rgba(162,89,255,0.05) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      text-decoration: none;
+      margin-bottom: 2rem;
+      transition: color var(--ease);
+    }
+
+    .back:hover { color: var(--white); }
+
+    .hero-eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 32px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .cs-hero-band h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2.4rem, 6.5vw, 4.4rem);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      margin-bottom: 1.2rem;
+    }
+
+    .lede {
+      font-size: 1.05rem;
+      font-weight: 300;
+      max-width: 62ch;
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.25rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      max-width: 680px;
+    }
+
+    .meta dt {
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 0.25rem;
+    }
+
+    .meta dd {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--white);
+    }
+
+    /* MAIN CONTENT SECTIONS */
+    .cs-body {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1rem 3rem 5rem;
+    }
+
+    section {
+      padding: 3.5rem 0 0.5rem;
+    }
+
+    .section-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-eyebrow span {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .section-eyebrow-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+      max-width: 64px;
+    }
+
+    h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.45rem, 3vw, 1.95rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+
+    h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--white);
+      margin: 1.75rem 0 0.5rem;
+    }
+
+    p, li {
+      max-width: 68ch;
+      font-weight: 300;
+    }
+
+    p + p { margin-top: 0.9rem; }
+    ul { padding-left: 1.2rem; margin-top: 0.6rem; }
+    li { margin-bottom: 0.4rem; }
+
+    .hmw {
+      margin-top: 1.5rem;
+      padding: 1.3rem 1.5rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 500;
+      color: var(--white);
+      line-height: 1.65;
+    }
+
+    /* QUOTES */
+    .quotes {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 0.9rem;
+    }
+
+    blockquote {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.35rem;
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.65;
+      transition: border-color var(--ease);
+    }
+
+    blockquote:hover {
+      border-color: var(--border-hover);
+    }
+
+    /* PANELS */
+    .cols {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 0.9rem;
+    }
+
+    .cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 1.3rem;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.3rem 1.4rem;
+      transition: border-color var(--ease);
+    }
+
+    .panel:hover {
+      border-color: var(--border-hover);
+    }
+
+    .panel h3,
+    .panel h4 {
+      margin-top: 0;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .panel ul { font-size: 0.92rem; }
+
+    /* DESIGN PROCESS STEPS (TIMELINE) */
+    .timeline {
+      position: relative;
+      margin-top: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 18px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 1.6rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-dot {
+      width: 37px;
+      height: 37px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 1px solid var(--border-hover);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      position: relative;
+      z-index: 1;
+    }
+
+    .timeline-body {
+      padding-top: 0.3rem;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .timeline-body h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1.05rem;
+    }
+
+    /* IMAGE PLACEHOLDER SLOTS */
+    .shots {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 1.2rem;
+    }
+
+    .shots.one {
+      grid-template-columns: 1fr;
+    }
+
+    figure { margin: 0; }
+
+    .frame {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border: 1px dashed var(--border-hover);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: linear-gradient(135deg, #181a1c 0%, #202327 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 1.25rem;
+      text-align: center;
+    }
+
+    .frame-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent-dim);
+      border: 1px solid rgba(157,180,192,0.22);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    .frame-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+
+    .frame-hint {
+      font-size: 0.74rem;
+      color: var(--text-dim);
+    }
+
+    .frame img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 2;
+      display: block;
+    }
+
+    figcaption {
+      font-size: 0.82rem;
+      font-weight: 300;
+      color: var(--text-dim);
+      margin-top: 0.55rem;
+    }
+
+    /* TAGS (matches index.html) */
+    .proj-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 1.35rem;
+    }
+
+    .proj-tag {
+      font-size: 11px;
+      font-weight: 400;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      letter-spacing: 0.04em;
+    }
+
+    .proj-tag.purple {
+      background: var(--purple-light);
+      border-color: rgba(162,89,255,0.25);
+      color: #c49aff;
+    }
+
+    .proj-tag.accent {
+      background: var(--accent-dim);
+      border-color: rgba(157,180,192,0.25);
+      color: var(--accent);
+    }
+
+    /* NEXT / BOTTOM CARD */
+    .next-card {
+      margin-top: 4rem;
+      padding: 2rem 2.25rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      transition: border-color var(--ease);
+    }
+
+    .next-card:hover {
+      border-color: var(--border-hover);
+    }
+
+    .next-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+
+    .next-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .next-links {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .next-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-hover);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      text-decoration: none;
+      transition: border-color var(--ease), color var(--ease), background var(--ease);
+    }
+
+    .next-btn:hover {
+      border-color: var(--accent);
+      color: var(--white);
+      background: var(--accent-dim);
+    }
+
+    /* FOOTER (matches index.html) */
+    #footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 3rem;
+      text-align: center;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 300;
+      color: var(--text-dim);
+      letter-spacing: 0.06em;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .site-nav { padding: 0 1.5rem; }
+      .nav-toggle { display: block; }
+      .nav-menu {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0.5rem 0 1rem;
+        border-top: 1px solid var(--border);
+      }
+      .nav-menu.open { display: flex; }
+
+      .cs-hero-band { padding: calc(var(--nav-height) + 2.25rem) 1.5rem 2.5rem; }
+      .cs-body { padding: 0.5rem 1.5rem 4rem; }
+      .quotes, .cols, .cols-3, .shots { grid-template-columns: 1fr; }
+      .meta { grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <a class="nav-brand" href="index.html">Isabelle Wu</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">&#9776;</button>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="index.html" class="nav-link active" aria-current="page">Home</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="more.html" class="nav-link">More</a></li>
+      <li><a href="https://drive.google.com/file/d/1rFc9STaBtEEP-4EJWbepG_VdhexT99zh/view?usp=sharing" target="_blank" rel="noopener" class="nav-link">Resume</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- HERO -->
+    <header class="cs-hero-band">
+      <div class="wrap">
+        <a class="back" href="index.html">&larr; Back to all work</a>
+        <div class="hero-eyebrow">Main Case · Website Redesign</div>
+        <h1>Visual SD<br>website redesign</h1>
+        <p class="lede">Visual SD is an art and supply studio in North Park. I redesigned its website from a confusing event board into a simple hub for events, sign-ups and shopping.</p>
+        <dl class="meta">
+          <div><dt>Client</dt><dd>Visual SD (Jason Gould)</dd></div>
+          <div><dt>Role</dt><dd>UI/UX Designer</dd></div>
+          <div><dt>Focus</dt><dd>Research, IA, wireframes, hi-fi design</dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <div class="cs-body">
+      <!-- 01 DEFINING THE PROBLEM -->
+      <section id="problem">
+        <div class="section-eyebrow">
+          <span>01 · Context</span>
+          <div class="section-eyebrow-line"></div>
+        </div>
+        <h2>Defining the problem</h2>
+        <p>Founded by Jason Gould, Visual SD is an art and supply studio located in North Park that hosts events, workshops, artists open calls, and more. Jason’s current site acts as a placeholder and display board of all current events and currently manually tracks event registration payments.</p>
+        <p>Overall, the site is confusing, overwhelming, and non-functional for users.</p>
+        <div class="hmw">How might we design and develop a minimal, functional, and centralized platform for Visual SD that serves as a centralized digital hub for its gallery, studio, retail, and community activities?</div>
+      </section>
+
+      <!-- 02 INITIAL RESEARCH WITH JASON -->
+      <section id="research">
+        <div class="section-eyebrow">
+          <span>02 · Discovery</span>
+          <div class="section-eyebrow-line"></div>
+        </div>
+        <h2>Initial research with Jason</h2>
+        <p>I started by interviewing Jason about how events and registration currently work.</p>
+
+        <h3>Some of our questions</h3>
+        <ul>
+          <li>How do you currently collect registration for gallery events? Are there any points of friction and/or what makes things easy?</li>
+          <li>How often do you realistically want to update your website content yourself?</li>
+        </ul>
+
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>Events are central, but Instagram and Venmo registration creates friction.</li>
+          <li>The website should facilitate event sign-ups and serve as a second stop from Instagram.</li>
+        </ul>
+      </section>
+
+      <!-- 03 USABILITY TESTING -->
+      <section id="testing">
+        <div class="section-eyebrow">
+          <span>03 · Usability Testing</span>
+          <div class="section-eyebrow-line"></div>
+        </div>
+        <h2>Usability testing</h2>
+        <p>I ran usability tests on the existing site and asked participants to think aloud while navigating.</p>
+
+        <h3>Notable quotes from user interviews</h3>
+        <div class="quotes">
+          <blockquote>“There’s too much going on... I don’t know where to look.”</blockquote>
+          <blockquote>“I think they can add a little more information about the art that they’re showing off.”</blockquote>
+          <blockquote>“There’s no words on this page at all, so I don’t know what you sell.”</blockquote>
+          <blockquote>“The photos could maybe be put together differently.”</blockquote>
+        </div>
+
+        <h3>Key takeaways</h3>
+        <div class="cols">
+          <div class="panel">
+            <h4>Pain points</h4>
+            <ul>
+              <li>Poor layout</li>
+              <li>Unfinished / amateur appearance</li>
+              <li>Inefficient use of space</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h4>Opportunities</h4>
+            <ul>
+              <li>Clarify who they are as a store</li>
+              <li>Clarify structure &amp; information</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 COMPETITIVE ANALYSIS -->
+      <section id="competitors">
+        <div class="section-eyebrow">
+          <span>04 · Landscape</span>
+          <div class="section-eyebrow-line"></div>
+        </div>
+        <h2>Competitive analysis</h2>
+        <p>I compared Visual SD with two other local and graffiti-adjacent brands to evaluate brand identity and site navigation.</p>
+        <div class="cols cols-3">
+          <div class="panel">
+            <h3>Visual SD</h3>
+            <ul>
+              <li>Strong local identity</li>
+              <li>Strong social media presence</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>Krink</h3>
+            <ul>
+              <li>Strong visual identity</li>
+              <li>Art style similar to Visual SD (graffiti)</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>Art on 30th</h3>
+            <ul>
+              <li>Intuitive navigation of website</li>
+              <li>Direct competitor in North Park area</li>
+            </ul>
+          </div>
+        </div>
+        <div class="shots one">
+          <figure>
+            <div class="frame">
+              <div class="frame-icon">&#9633;</div>
+              <div class="frame-label">Slide 6 · Competitive Analysis Placeholder</div>
+              <div class="frame-hint">Replace src="files/YOUR-FILENAME-HERE.png" with your image path</div>
+              <img src="files/YOUR-FILENAME-HERE.png" alt="Screenshots comparing the Visual SD, Krink and Art on 30th websites" onerror="this.style.display='none'">
+            </div>
+            <figcaption>Side-by-side comparison of Visual SD, Krink, and Art on 30th.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 05 FROM RESEARCH TO DESIGN (STEPS) -->
+      <section id="design">
+        <div class="section-eyebrow">
+          <span>05 · Process</span>
+          <div class="section-eyebrow-line"></div>
+        </div>
+        <h2>From research to design</h2>
+
+        <div class="timeline">
+          <!-- Step 1: Moodboard (Slides 7–8) -->
+          <div class="timeline-item">
+            <div class="timeline-dot">01</div>
+            <div class="timeline-body">
+              <h3>Moodboard</h3>
+              <p>I gathered visual references that match Visual SD’s graffiti-influenced, street-art personality.</p>
+              <div class="shots">
+                <figure>
+                  <div class="frame">
+                    <div class="frame-icon">&#9633;</div>
+                    <div class="frame-label">Slide 7 · Moodboard Placeholder 1</div>
+                    <div class="frame-hint">Replace src="files/YOUR-FILENAME-HERE.png"</div>
+                    <img src="files/YOUR-FILENAME-HERE.png" alt="Moodboard references for Visual SD" onerror="this.style.display='none'">
+                  </div>
+                </figure>
+                <figure>
+                  <div class="frame">
+                    <div class="frame-icon">&#9633;</div>
+                    <div class="frame-label">Slide 8 · Visual Direction Placeholder 2</div>
+                    <div class="frame-hint">Replace src="files/YOUR-FILENAME-HERE.png"</div>
+                    <img src="files/YOUR-FILENAME-HERE.png" alt="Visual direction and style references for Visual SD" onerror="this.style.display='none'">
+                  </div>
+                </figure>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Information architecture (Slides 9–10) -->
+          <div class="timeline-item">
+            <div class="timeline-dot">02</div>
+            <div class="timeline-body">
+              <h3>Information architecture</h3>
+              <p>I reorganized the site structure and navigation flows so visitors can find events, the shop, and studio details in one or two clicks.</p>
+              <div class="shots">
+                <figure>
+                  <div class="frame">
+                    <div class="frame-icon">&#9633;</div>
+                    <div class="frame-label">Slide 9 · Information Architecture 1</div>
+                    <div class="frame-hint">Replace src="files/YOUR-FILENAME-HERE.png"</div>
+                    <img src="files/YOUR-FILENAME-HERE.png" alt="Site map showing the new structure of the Visual SD website" onerror="this.style.display='none'">
+                  </div>
+                </figure>
+                <figure>
+                  <div class="frame">
+                    <div class="frame-icon">&#9633;</div>
+                    <div class="frame-label">Slide 10 · Information Architecture 2</div>
+                    <div class="frame-hint">Replace src="files/YOUR-FILENAME-HERE.png"</div>
+                    <img src="files/YOUR-FILENAME-HERE.png" alt="Updated information architecture and page hierarchy" onerror="this.style.display='none'">
+                  </div>
+                </figure>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Low-fidelity wireframes (Slides 11–12) -->
+          <div class="timeline-item">
+            <div class="timeline-dot">03</div>
+            <div class="timeline-body">
+              <h3>Low-fidelity wireframes</h3>
+              <p>I mapped out the core page layouts and event registration flow in low fidelity to test hierarchy before adding visual styling.</p>
+              <div class="shots">
+                <figure>
+                  <div class="frame">
+                    <div class="frame-icon">&#9633;</div>
+                    <div class="frame-label">Slide 11 · Low-Fidelity Wireframes 1</div>
+                    <div class="frame-hint">Replace src="files/YOUR-FILENAME-HERE.png"</div>
+                    <img src="files/YOUR-FILENAME-HERE.png" alt="Low-fidelity wireframe of the Visual SD home page" onerror="this.style.display='none'">
+                  </div>
+                </figure>
+                <figure>
+                  <div class="frame">
+                    <div class="frame-icon">&#9633;</div>
+                    <div class="frame-label">Slide 12 · Low-Fidelity Wireframes 2</div>
+                    <div class="frame-hint">Replace src="files/YOUR-FILENAME-HERE.png"</div>
+                    <img src="files/YOUR-FILENAME-HERE.png" alt="Low-fidelity wireframe of the Visual SD events page" onerror="this.style.display='none'">
+                  </div>
+                </figure>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4: Usability testing -> High fidelity (Slides 13–14) -->
+          <div class="timeline-item">
+            <div class="timeline-dot">04</div>
+            <div class="timeline-body">
+              <h3>Usability testing &rarr; High-fidelity design</h3>
+              <p>Testing the prototype surfaced <strong style="color:var(--white); font-weight:500;">concerns with readability</strong>, which I addressed by refining contrast, typography, and spacing before finalizing the high-fidelity screens.</p>
+              <div class="shots">
+                <figure>
+                  <div class="frame">
+                    <div class="frame-icon">&#9633;</div>
+                    <div class="frame-label">Slide 13 · Usability Testing &amp; Iteration</div>
+                    <div class="frame-hint">Replace src="files/YOUR-FILENAME-HERE.png"</div>
+                    <img src="files/YOUR-FILENAME-HERE.png" alt="Usability testing feedback and readability iteration" onerror="this.style.display='none'">
+                  </div>
+                </figure>
+                <figure>
+                  <div class="frame">
+                    <div class="frame-icon">&#9633;</div>
+                    <div class="frame-label">Slide 14 · High-Fidelity Design</div>
+                    <div class="frame-hint">Replace src="files/YOUR-FILENAME-HERE.png"</div>
+                    <img src="files/YOUR-FILENAME-HERE.png" alt="High-fidelity design of the redesigned Visual SD website" onerror="this.style.display='none'">
+                  </div>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 REFLECTION -->
+      <section id="reflection">
+        <div class="section-eyebrow">
+          <span>06 · Takeaways</span>
+          <div class="section-eyebrow-line"></div>
+        </div>
+        <h2>Reflection</h2>
+        <ul>
+          <li>Spend more time with real users in the research testing process.</li>
+          <li>Create a lot of prototypes.</li>
+          <li>Reach out for feedback!</li>
+        </ul>
+        <p style="margin-top:1rem"><strong style="color:var(--white); font-weight:500;">Constraints:</strong> implementation &amp; hand-off process.</p>
+        <div class="proj-tags">
+          <span class="proj-tag purple">Figma</span>
+          <span class="proj-tag">UX Research</span>
+          <span class="proj-tag">Usability Testing</span>
+          <span class="proj-tag">Information Architecture</span>
+          <span class="proj-tag">Wireframing</span>
+        </div>
+      </section>
+
+      <!-- BOTTOM NAVIGATION (Slide 16) -->
+      <div class="next-card">
+        <div>
+          <div class="next-label">Thank you!</div>
+          <div class="next-title">Any questions?</div>
+        </div>
+        <div class="next-links">
+          <a href="about.html" class="next-btn">Get in touch ↗</a>
+          <a href="index.html" class="next-btn">See more work →</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer">
+    I'm glad you're here. Explore the other tabs to learn more.
+  </footer>
+
+  <script>
+    const navToggle = document.getElementById('navToggle');
+    const navMenu = document.getElementById('navMenu');
+    if (navToggle && navMenu) {
+      navToggle.addEventListener('click', () => navMenu.classList.toggle('open'));
+    }
+  </script>
+
+</body>
+</html>
