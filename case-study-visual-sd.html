@@ -10,7 +10,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -27,6 +27,11 @@
 
       --accent:       #9db4c0;
       --accent-dim:   rgba(157,180,192,0.12);
+
+      --pink:         #d1007b;
+      --pink-soft:    #ff5cb8;
+      --pink-dim:     rgba(209,0,123,0.14);
+      --pink-border:  rgba(209,0,123,0.38);
 
       --purple:       #a259ff;
       --purple-light: rgba(162,89,255,0.12);
@@ -55,7 +60,7 @@
     a { color: inherit; }
     a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-    /* NAV (matches index.html) */
+    /* NAV */
     .site-nav {
       position: fixed;
       top: 0; left: 0; right: 0;
@@ -159,8 +164,9 @@
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      font-size: 0.8rem;
-      letter-spacing: 0.06em;
+      font-size: 0.82rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
       color: var(--text-dim);
       text-decoration: none;
       margin-bottom: 2rem;
@@ -172,7 +178,7 @@
     .hero-eyebrow {
       font-family: 'Inter', sans-serif;
       font-size: 0.72rem;
-      font-weight: 400;
+      font-weight: 500;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--accent);
@@ -201,6 +207,7 @@
     }
 
     .lede {
+      font-family: 'Inter', sans-serif;
       font-size: 1.05rem;
       font-weight: 300;
       max-width: 62ch;
@@ -219,7 +226,9 @@
     }
 
     .meta dt {
-      font-size: 0.68rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--text-dim);
@@ -227,8 +236,8 @@
     }
 
     .meta dd {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.92rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.94rem;
       font-weight: 500;
       color: var(--white);
     }
@@ -252,8 +261,8 @@
     }
 
     .section-eyebrow span {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.68rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
       font-weight: 500;
       letter-spacing: 0.18em;
       text-transform: uppercase;
@@ -286,6 +295,7 @@
     }
 
     p, li {
+      font-family: 'Inter', sans-serif;
       max-width: 68ch;
       font-weight: 300;
     }
@@ -301,8 +311,8 @@
       border: 1px solid var(--border);
       border-left: 3px solid var(--accent);
       border-radius: var(--radius);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 1.02rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
       font-weight: 500;
       color: var(--white);
       line-height: 1.65;
@@ -317,12 +327,13 @@
     }
 
     blockquote {
+      font-family: 'Inter', sans-serif;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 1.25rem 1.35rem;
       font-size: 0.95rem;
-      font-weight: 300;
+      font-weight: 400;
       color: var(--white);
       line-height: 1.65;
       transition: border-color var(--ease);
@@ -332,7 +343,7 @@
       border-color: var(--border-hover);
     }
 
-    /* PANELS */
+    /* PANELS & CLICKABLE COMPETITOR SQUARES */
     .cols {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -350,7 +361,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 1.3rem 1.4rem;
-      transition: border-color var(--ease);
+      transition: border-color var(--ease), transform var(--ease), box-shadow var(--ease);
     }
 
     .panel:hover {
@@ -367,6 +378,31 @@
     }
 
     .panel ul { font-size: 0.92rem; }
+
+    a.comp-square {
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    a.comp-square:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+    }
+
+    .comp-link-hint {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--accent);
+      margin-top: auto;
+      padding-top: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
 
     /* DESIGN PROCESS STEPS (TIMELINE) */
     .timeline {
@@ -387,7 +423,7 @@
     .timeline-item {
       display: flex;
       gap: 1.6rem;
-      margin-bottom: 2.5rem;
+      margin-bottom: 2.75rem;
       position: relative;
     }
 
@@ -424,12 +460,331 @@
       font-size: 1.05rem;
     }
 
-    /* IMAGE PLACEHOLDER SLOTS */
+    .sub-block {
+      margin-top: 1.75rem;
+    }
+
+    .sub-block h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+    }
+
+    /* INFORMATION ARCHITECTURE (STATIC OLD + TREE NEW - VERSION 1 & NEW (FINAL)) */
+    .ia-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 1.15rem;
+    }
+
+    .ia-tab {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text-dim);
+      cursor: pointer;
+      transition: border-color var(--ease), color var(--ease), background var(--ease);
+    }
+
+    .ia-tab:hover {
+      border-color: var(--border-hover);
+      color: var(--white);
+    }
+
+    .ia-tab.active {
+      border-color: var(--accent);
+      background: var(--accent-dim);
+      color: var(--white);
+    }
+
+    .ia-tab[data-ia="new-final"].active {
+      border-color: var(--pink-border);
+      background: var(--pink-dim);
+      color: var(--pink-soft);
+    }
+
+    .ia-board {
+      margin-top: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.35rem;
+    }
+
+    .ia-version {
+      display: none;
+    }
+
+    .ia-version.active {
+      display: block;
+    }
+
+    .ia-version-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ia-pill {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-dim);
+      border: 1px solid rgba(157,180,192,0.25);
+      color: var(--accent);
+    }
+
+    .ia-pill.purple {
+      background: var(--purple-light);
+      border-color: rgba(162,89,255,0.3);
+      color: #c49aff;
+    }
+
+    .ia-pill.pink {
+      background: var(--pink-dim);
+      border-color: var(--pink-border);
+      color: var(--pink-soft);
+    }
+
+    .ia-meta-note {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.76rem;
+      color: var(--text-dim);
+    }
+
+    .ia-root-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .ia-node {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--white);
+      background: var(--card);
+      border: 1px solid var(--border-hover);
+      border-radius: 8px;
+      padding: 0.45rem 0.9rem;
+      text-align: center;
+      line-height: 1.35;
+      transition: border-color var(--ease);
+    }
+
+    .ia-node:hover {
+      border-color: var(--accent);
+    }
+
+    .ia-node.root {
+      background: var(--accent-dim);
+      border-color: rgba(157,180,192,0.4);
+      font-weight: 600;
+      padding: 0.5rem 1.25rem;
+    }
+
+    .ia-node.root.pink-root {
+      background: var(--pink-dim);
+      border-color: var(--pink-border);
+      color: var(--pink-soft);
+    }
+
+    .ia-node.primary {
+      background: #23272b;
+      border-color: rgba(157,180,192,0.32);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .ia-node.primary.pink-primary {
+      background: rgba(209,0,123,0.11);
+      border-color: var(--pink-border);
+      color: var(--pink-soft);
+    }
+
+    .ia-node.purple-accent {
+      border-color: rgba(162,89,255,0.38);
+      color: #d3b8ff;
+    }
+
+    .ia-node.leaf {
+      background: rgba(255,255,255,0.025);
+      border-color: var(--border);
+      color: var(--text);
+      font-weight: 400;
+      font-size: 0.76rem;
+    }
+
+    .ia-stem {
+      width: 1px;
+      height: 18px;
+      background: var(--border-hover);
+    }
+
+    .ia-stem.pink-stem {
+      background: var(--pink-border);
+    }
+
+    /* Single static timeline/tree for OLD IA */
+    .ia-old-static-tree {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 0.75rem 1rem;
+      background: rgba(255,255,255,0.015);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .ia-old-branch {
+      margin-left: 1.15rem;
+      padding-left: 1rem;
+      border-left: 1px solid var(--border-hover);
+      margin-top: 0.35rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .ia-old-branch:last-child {
+      margin-bottom: 0;
+    }
+
+    .ia-old-branch-row {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    /* Tree layout for NEW - VERSION 1 & NEW (FINAL) */
+    .ia-tree-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      align-items: flex-start;
+      gap: 1rem;
+      padding-top: 16px;
+      position: relative;
+    }
+
+    .ia-tree-grid::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 8%;
+      right: 8%;
+      height: 1px;
+      background: var(--border-hover);
+    }
+
+    .ia-tree-grid.pink-tree::before {
+      background: var(--pink-border);
+    }
+
+    .ia-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .ia-col::before {
+      content: '';
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      width: 1px;
+      height: 16px;
+      background: var(--border-hover);
+    }
+
+    .ia-tree-grid.pink-tree .ia-col::before {
+      background: var(--pink-border);
+    }
+
+    .ia-chain {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .ia-arrow-down {
+      font-size: 0.78rem;
+      line-height: 1;
+      color: var(--text-dim);
+      padding: 4px 0;
+      user-select: none;
+    }
+
+    .ia-tree-grid.pink-tree .ia-arrow-down {
+      color: var(--pink-soft);
+    }
+
+    .ia-side-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 6px 0 2px;
+      padding-left: 0.65rem;
+      border-left: 1px dashed var(--border-hover);
+      width: 100%;
+    }
+
+    .ia-tree-grid.pink-tree .ia-side-group {
+      border-left-color: var(--pink-border);
+    }
+
+    .ia-side-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ia-branch-glyph {
+      font-size: 0.78rem;
+      color: var(--accent);
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .ia-tree-grid.pink-tree .ia-branch-glyph {
+      color: var(--pink-soft);
+    }
+
+    .ia-side-row .ia-node {
+      text-align: left;
+      padding: 0.35rem 0.65rem;
+      font-size: 0.74rem;
+      width: 100%;
+    }
+
+    .ia-tree-grid.pink-tree .ia-node.leaf:hover {
+      border-color: var(--pink-border);
+    }
+
+    /* IMAGE SLOTS */
     .shots {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 16px;
-      margin-top: 1.2rem;
+      margin-top: 1.1rem;
     }
 
     .shots.one {
@@ -468,15 +823,16 @@
     }
 
     .frame-label {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.8rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--white);
-      letter-spacing: 0.02em;
     }
 
     .frame-hint {
+      font-family: 'Inter', sans-serif;
       font-size: 0.74rem;
+      font-weight: 300;
       color: var(--text-dim);
     }
 
@@ -491,13 +847,88 @@
     }
 
     figcaption {
+      font-family: 'Inter', sans-serif;
       font-size: 0.82rem;
       font-weight: 300;
       color: var(--text-dim);
       margin-top: 0.55rem;
     }
 
-    /* TAGS (matches index.html) */
+    /* HIFI ALL SIDE-BY-SIDE SCROLL BOX */
+    .hifi-all-box {
+      margin-top: 0.9rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .hifi-all-toolbar {
+      padding: 0.7rem 1rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .hifi-all-note {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.76rem;
+      color: var(--text-dim);
+    }
+
+    .hifi-zoom-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hifi-zoom-btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 500;
+      padding: 0.3rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-hover);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color var(--ease), color var(--ease), background var(--ease);
+    }
+
+    .hifi-zoom-btn:hover {
+      border-color: var(--accent);
+      color: var(--white);
+      background: var(--accent-dim);
+    }
+
+    .hifi-all-scroll {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 1rem;
+      background: #141617;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-hover) var(--surface);
+    }
+
+    .hifi-all-track {
+      width: 1800px;
+      max-width: none;
+      transition: width var(--ease);
+    }
+
+    .hifi-all-track img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    /* TAGS */
     .proj-tags {
       display: flex;
       flex-wrap: wrap;
@@ -506,6 +937,7 @@
     }
 
     .proj-tag {
+      font-family: 'Inter', sans-serif;
       font-size: 11px;
       font-weight: 400;
       padding: 3px 10px;
@@ -520,12 +952,6 @@
       background: var(--purple-light);
       border-color: rgba(162,89,255,0.25);
       color: #c49aff;
-    }
-
-    .proj-tag.accent {
-      background: var(--accent-dim);
-      border-color: rgba(157,180,192,0.25);
-      color: var(--accent);
     }
 
     /* NEXT / BOTTOM CARD */
@@ -548,7 +974,9 @@
     }
 
     .next-label {
-      font-size: 0.68rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--accent);
@@ -570,6 +998,7 @@
     }
 
     .next-btn {
+      font-family: 'Inter', sans-serif;
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
@@ -577,7 +1006,8 @@
       border-radius: 999px;
       border: 1px solid var(--border-hover);
       font-size: 0.78rem;
-      letter-spacing: 0.06em;
+      font-weight: 500;
+      letter-spacing: 0.04em;
       color: var(--accent);
       text-decoration: none;
       transition: border-color var(--ease), color var(--ease), background var(--ease);
@@ -589,7 +1019,7 @@
       background: var(--accent-dim);
     }
 
-    /* FOOTER (matches index.html) */
+    /* FOOTER */
     #footer {
       border-top: 1px solid var(--border);
       padding: 2.5rem 3rem;
@@ -735,7 +1165,7 @@
           <div class="section-eyebrow-line"></div>
         </div>
         <h2>Competitive analysis</h2>
-        <p>I compared Visual SD with two other local and graffiti-adjacent brands to evaluate brand identity and site navigation.</p>
+        <p>I compared Visual SD with two other local and graffiti-adjacent brands to evaluate brand identity and site navigation. Click a brand square to visit its website.</p>
         <div class="cols cols-3">
           <div class="panel">
             <h3>Visual SD</h3>
@@ -744,35 +1174,28 @@
               <li>Strong social media presence</li>
             </ul>
           </div>
-          <div class="panel">
+
+          <a class="panel comp-square" href="https://krink.com/" target="_blank" rel="noopener">
             <h3>Krink</h3>
             <ul>
               <li>Strong visual identity</li>
-              <li>Art style similar to Visual SD (graffiti)</li>
+              <li>Art style similar to VISUAL SD (graffiti)</li>
             </ul>
-          </div>
-          <div class="panel">
+            <span class="comp-link-hint">Visit Krink ↗</span>
+          </a>
+
+          <a class="panel comp-square" href="https://arton30th.com/" target="_blank" rel="noopener">
             <h3>Art on 30th</h3>
             <ul>
               <li>Intuitive navigation of website</li>
               <li>Direct competitor in North Park area</li>
             </ul>
-          </div>
-        </div>
-        <div class="shots one">
-          <figure>
-            <div class="frame">
-              <div class="frame-icon">&#9633;</div>
-              <div class="frame-label">Slide 6 · Competitive Analysis Placeholder</div>
-              <div class="frame-hint">Replace src="files/YOUR-FILENAME-HERE.png" with your image path</div>
-              <img src="files/YOUR-FILENAME-HERE.png" alt="Screenshots comparing the Visual SD, Krink and Art on 30th websites" onerror="this.style.display='none'">
-            </div>
-            <figcaption>Side-by-side comparison of Visual SD, Krink, and Art on 30th.</figcaption>
-          </figure>
+            <span class="comp-link-hint">Visit Art on 30th ↗</span>
+          </a>
         </div>
       </section>
 
-      <!-- 05 FROM RESEARCH TO DESIGN (STEPS) -->
+      <!-- 05 DESIGN PROCESS TIMELINE -->
       <section id="design">
         <div class="section-eyebrow">
           <span>05 · Process</span>
@@ -781,7 +1204,7 @@
         <h2>From research to design</h2>
 
         <div class="timeline">
-          <!-- Step 1: Moodboard (Slides 7–8) -->
+          <!-- Step 01: Moodboard -->
           <div class="timeline-item">
             <div class="timeline-dot">01</div>
             <div class="timeline-body">
@@ -791,107 +1214,330 @@
                 <figure>
                   <div class="frame">
                     <div class="frame-icon">&#9633;</div>
-                    <div class="frame-label">Slide 7 · Moodboard Placeholder 1</div>
-                    <div class="frame-hint">Replace src="files/YOUR-FILENAME-HERE.png"</div>
-                    <img src="files/YOUR-FILENAME-HERE.png" alt="Moodboard references for Visual SD" onerror="this.style.display='none'">
+                    <div class="frame-label">Moodboard 1</div>
+                    <div class="frame-hint">files/moodboard1.jpg</div>
+                    <img src="files/moodboard1.jpg" alt="First moodboard of street art, zine, and poster references" onerror="this.style.display='none'">
                   </div>
+                  <figcaption>Moodboard 1 — print, zine, and graphic references.</figcaption>
                 </figure>
                 <figure>
                   <div class="frame">
                     <div class="frame-icon">&#9633;</div>
-                    <div class="frame-label">Slide 8 · Visual Direction Placeholder 2</div>
-                    <div class="frame-hint">Replace src="files/YOUR-FILENAME-HERE.png"</div>
-                    <img src="files/YOUR-FILENAME-HERE.png" alt="Visual direction and style references for Visual SD" onerror="this.style.display='none'">
+                    <div class="frame-label">Moodboard 2</div>
+                    <div class="frame-hint">files/moodboard2.jpg</div>
+                    <img src="files/moodboard2.jpg" alt="Second moodboard of editorial layout, typography, and graffiti references" onerror="this.style.display='none'">
                   </div>
+                  <figcaption>Moodboard 2 — editorial grids, typography, and graffiti cues.</figcaption>
                 </figure>
               </div>
             </div>
           </div>
 
-          <!-- Step 2: Information architecture (Slides 9–10) -->
+          <!-- Step 02: Style Guide -->
           <div class="timeline-item">
             <div class="timeline-dot">02</div>
             <div class="timeline-body">
-              <h3>Information architecture</h3>
-              <p>I reorganized the site structure and navigation flows so visitors can find events, the shop, and studio details in one or two clicks.</p>
-              <div class="shots">
+              <h3>Style guide</h3>
+              <p>Using insights from the moodboards, we established a cohesive style guide covering typography, color palette, buttons, and navigation bar structure.</p>
+              <div class="shots one">
                 <figure>
                   <div class="frame">
                     <div class="frame-icon">&#9633;</div>
-                    <div class="frame-label">Slide 9 · Information Architecture 1</div>
-                    <div class="frame-hint">Replace src="files/YOUR-FILENAME-HERE.png"</div>
-                    <img src="files/YOUR-FILENAME-HERE.png" alt="Site map showing the new structure of the Visual SD website" onerror="this.style.display='none'">
+                    <div class="frame-label">Style Guide &amp; Color Palette</div>
+                    <div class="frame-hint">files/colorpalette.jpg</div>
+                    <img src="files/colorpalette.jpg" alt="Style guide showing typography hierarchy, color palette, buttons, and navigation bar" onerror="this.style.display='none'">
                   </div>
-                </figure>
-                <figure>
-                  <div class="frame">
-                    <div class="frame-icon">&#9633;</div>
-                    <div class="frame-label">Slide 10 · Information Architecture 2</div>
-                    <div class="frame-hint">Replace src="files/YOUR-FILENAME-HERE.png"</div>
-                    <img src="files/YOUR-FILENAME-HERE.png" alt="Updated information architecture and page hierarchy" onerror="this.style.display='none'">
-                  </div>
+                  <figcaption>Style guide — typography, primary/secondary/accent colors, buttons, and navigation bar.</figcaption>
                 </figure>
               </div>
             </div>
           </div>
 
-          <!-- Step 3: Low-fidelity wireframes (Slides 11–12) -->
+          <!-- Step 03: Information Architecture -->
           <div class="timeline-item">
             <div class="timeline-dot">03</div>
             <div class="timeline-body">
-              <h3>Low-fidelity wireframes</h3>
-              <p>I mapped out the core page layouts and event registration flow in low fidelity to test hierarchy before adding visual styling.</p>
+              <h3>Information architecture</h3>
+              <p>We mapped out the existing site structure and iterated through two cleaner hierarchies so visitors can find events, supplies, open calls, and studio info with less clutter.</p>
+
+              <div class="ia-controls" role="tablist" aria-label="Information architecture versions">
+                <button class="ia-tab active" type="button" data-ia="all">All Versions</button>
+                <button class="ia-tab" type="button" data-ia="old">Old</button>
+                <button class="ia-tab" type="button" data-ia="new-v1">New - Version 1</button>
+                <button class="ia-tab" type="button" data-ia="new-final">New (Final)</button>
+              </div>
+
+              <div class="ia-board">
+                <!-- OLD (SINGLE STATIC TREE) -->
+                <div class="ia-version active" data-ia-panel="old">
+                  <div class="ia-version-head">
+                    <span class="ia-pill">Old</span>
+                    <span class="ia-meta-note">Static original site hierarchy</span>
+                  </div>
+                  <div class="ia-old-static-tree">
+                    <div class="ia-node root">Home page</div>
+                    <div class="ia-old-branch">
+                      <div class="ia-old-branch-row">
+                        <span class="ia-branch-glyph">↳</span>
+                        <div class="ia-node primary">News</div>
+                      </div>
+
+                      <div class="ia-old-branch-row">
+                        <span class="ia-branch-glyph">↳</span>
+                        <div class="ia-node primary">Gallery + Design</div>
+                      </div>
+                      <div class="ia-old-branch">
+                        <div class="ia-old-branch-row"><span class="ia-branch-glyph">↳</span><div class="ia-node leaf">Exhibitions</div></div>
+                        <div class="ia-old-branch-row"><span class="ia-branch-glyph">↳</span><div class="ia-node leaf">Murals</div></div>
+                        <div class="ia-old-branch-row"><span class="ia-branch-glyph">↳</span><div class="ia-node leaf">Commission paintings</div></div>
+                        <div class="ia-old-branch-row"><span class="ia-branch-glyph">↳</span><div class="ia-node leaf">Events</div></div>
+                      </div>
+
+                      <div class="ia-old-branch-row">
+                        <span class="ia-branch-glyph">↳</span>
+                        <div class="ia-node primary">Art + Supply</div>
+                      </div>
+                      <div class="ia-old-branch">
+                        <div class="ia-old-branch-row"><span class="ia-branch-glyph">↳</span><div class="ia-node leaf">Supplies</div></div>
+                        <div class="ia-old-branch-row"><span class="ia-branch-glyph">↳</span><div class="ia-node leaf">Visual public art project</div></div>
+                        <div class="ia-old-branch-row"><span class="ia-branch-glyph">↳</span><div class="ia-node leaf">Live art block</div></div>
+                      </div>
+
+                      <div class="ia-old-branch-row">
+                        <span class="ia-branch-glyph">↳</span>
+                        <div class="ia-node primary">About</div>
+                      </div>
+                      <div class="ia-old-branch">
+                        <div class="ia-old-branch-row"><span class="ia-branch-glyph">↳</span><div class="ia-node leaf">Visual</div></div>
+                        <div class="ia-old-branch-row"><span class="ia-branch-glyph">↳</span><div class="ia-node leaf">Who We Are</div></div>
+                      </div>
+
+                      <div class="ia-old-branch-row">
+                        <span class="ia-branch-glyph">↳</span>
+                        <div class="ia-node primary">Contact</div>
+                      </div>
+
+                      <div class="ia-old-branch-row">
+                        <span class="ia-branch-glyph">↳</span>
+                        <div class="ia-node primary">Exhibitions</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- NEW - VERSION 1 -->
+                <div class="ia-version active" data-ia-panel="new-v1" style="margin-top: 1.75rem;">
+                  <div class="ia-version-head">
+                    <span class="ia-pill purple">New - Version 1</span>
+                    <span class="ia-meta-note">First restructured hierarchy</span>
+                  </div>
+                  <div class="ia-root-block">
+                    <div class="ia-node root">Home page</div>
+                    <div class="ia-stem"></div>
+                  </div>
+                  <div class="ia-tree-grid">
+                    <div class="ia-col">
+                      <div class="ia-chain">
+                        <div class="ia-node primary">Explore</div>
+                        <div class="ia-arrow-down">↓</div>
+                        <div class="ia-node leaf">Retail / What we carry</div>
+                        <div class="ia-arrow-down">↓</div>
+                        <div class="ia-node leaf">Exhibitions/Events</div>
+                        <div class="ia-arrow-down">↓</div>
+                        <div class="ia-node leaf">Workshops</div>
+                      </div>
+                    </div>
+                    <div class="ia-col">
+                      <div class="ia-chain">
+                        <div class="ia-node primary purple-accent">Get Involved</div>
+                        <div class="ia-arrow-down">↓</div>
+                        <div class="ia-node leaf">Get Started</div>
+                        <div class="ia-arrow-down">↓</div>
+                        <div class="ia-node leaf">Open Calls</div>
+                        <div class="ia-arrow-down">↓</div>
+                        <div class="ia-node leaf">Book our space</div>
+                      </div>
+                    </div>
+                    <div class="ia-col">
+                      <div class="ia-chain">
+                        <div class="ia-node primary">About</div>
+                        <div class="ia-arrow-down">↓</div>
+                        <div class="ia-node leaf">Who we are (visual SD)</div>
+                        <div class="ia-side-group">
+                          <div class="ia-side-row">
+                            <span class="ia-branch-glyph">↳</span>
+                            <div class="ia-node leaf">Our founder</div>
+                          </div>
+                          <div class="ia-side-row">
+                            <span class="ia-branch-glyph">↳</span>
+                            <div class="ia-node leaf">Murals + Commissioned Work</div>
+                          </div>
+                        </div>
+                        <div class="ia-arrow-down">↓</div>
+                        <div class="ia-node leaf">Community Art projects</div>
+                      </div>
+                    </div>
+                    <div class="ia-col">
+                      <div class="ia-chain">
+                        <div class="ia-node primary">Contact</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- NEW (FINAL) WITH PINK ACCENT -->
+                <div class="ia-version active" data-ia-panel="new-final" style="margin-top: 1.75rem;">
+                  <div class="ia-version-head">
+                    <span class="ia-pill pink">New (Final)</span>
+                    <span class="ia-meta-note">Consolidated final hierarchy</span>
+                  </div>
+                  <div class="ia-root-block">
+                    <div class="ia-node root pink-root">Home page</div>
+                    <div class="ia-stem pink-stem"></div>
+                  </div>
+                  <div class="ia-tree-grid pink-tree">
+                    <div class="ia-col">
+                      <div class="ia-chain">
+                        <div class="ia-node primary pink-primary">Explore</div>
+                        <div class="ia-arrow-down">↓</div>
+                        <div class="ia-node leaf">Retail / What we carry</div>
+                        <div class="ia-arrow-down">↓</div>
+                        <div class="ia-node leaf">Exhibitions/Events</div>
+                        <div class="ia-side-group">
+                          <div class="ia-side-row">
+                            <span class="ia-branch-glyph">↳</span>
+                            <div class="ia-node leaf">Open Calls</div>
+                          </div>
+                          <div class="ia-side-row">
+                            <span class="ia-branch-glyph">↳</span>
+                            <div class="ia-node leaf">Book our space</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="ia-col">
+                      <div class="ia-chain">
+                        <div class="ia-node primary pink-primary">About</div>
+                        <div class="ia-arrow-down">↓</div>
+                        <div class="ia-node leaf">Who we are (visual SD)</div>
+                        <div class="ia-side-group">
+                          <div class="ia-side-row">
+                            <span class="ia-branch-glyph">↳</span>
+                            <div class="ia-node leaf">Our founder</div>
+                          </div>
+                          <div class="ia-side-row">
+                            <span class="ia-branch-glyph">↳</span>
+                            <div class="ia-node leaf">Murals + Commissioned Work</div>
+                          </div>
+                        </div>
+                        <div class="ia-arrow-down">↓</div>
+                        <div class="ia-node leaf">Community Art projects</div>
+                      </div>
+                    </div>
+                    <div class="ia-col">
+                      <div class="ia-chain">
+                        <div class="ia-node primary pink-primary">Contact</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 04: Low Fidelity -->
+          <div class="timeline-item">
+            <div class="timeline-dot">04</div>
+            <div class="timeline-body">
+              <h3>Low fidelity</h3>
+              <p>In the low-fidelity wireframes, I played with geometric shapes to break up sections and create visual rhythm, and experimented with different navigation bar styles across the murals layouts.</p>
               <div class="shots">
                 <figure>
                   <div class="frame">
                     <div class="frame-icon">&#9633;</div>
-                    <div class="frame-label">Slide 11 · Low-Fidelity Wireframes 1</div>
-                    <div class="frame-hint">Replace src="files/YOUR-FILENAME-HERE.png"</div>
-                    <img src="files/YOUR-FILENAME-HERE.png" alt="Low-fidelity wireframe of the Visual SD home page" onerror="this.style.display='none'">
+                    <div class="frame-label">Who We Are — Low Fidelity</div>
+                    <div class="frame-hint">files/whoweare-lofi.jpg</div>
+                    <img src="files/whoweare-lofi.jpg" alt="Low-fidelity wireframes exploring geometric shapes for the Who We Are section" onerror="this.style.display='none'">
                   </div>
+                  <figcaption>files/whoweare-lofi.jpg — experimenting with geometric shapes and angled blocks.</figcaption>
                 </figure>
                 <figure>
                   <div class="frame">
                     <div class="frame-icon">&#9633;</div>
-                    <div class="frame-label">Slide 12 · Low-Fidelity Wireframes 2</div>
-                    <div class="frame-hint">Replace src="files/YOUR-FILENAME-HERE.png"</div>
-                    <img src="files/YOUR-FILENAME-HERE.png" alt="Low-fidelity wireframe of the Visual SD events page" onerror="this.style.display='none'">
+                    <div class="frame-label">Murals — Low Fidelity</div>
+                    <div class="frame-hint">files/murals-lofi.jpg</div>
+                    <img src="files/murals-lofi.jpg" alt="Low-fidelity wireframes exploring navigation bar styles for the Murals section" onerror="this.style.display='none'">
                   </div>
+                  <figcaption>files/murals-lofi.jpg — playing around with navigation bar styles in the murals section.</figcaption>
                 </figure>
               </div>
             </div>
           </div>
 
-          <!-- Step 4: Usability testing -> High fidelity (Slides 13–14) -->
+          <!-- Step 05: Mid-Fidelity -->
           <div class="timeline-item">
-            <div class="timeline-dot">04</div>
+            <div class="timeline-dot">05</div>
             <div class="timeline-body">
-              <h3>Usability testing &rarr; High-fidelity design</h3>
-              <p>Testing the prototype surfaced <strong style="color:var(--white); font-weight:500;">concerns with readability</strong>, which I addressed by refining contrast, typography, and spacing before finalizing the high-fidelity screens.</p>
-              <div class="shots">
+              <h3>Mid-fidelity</h3>
+              <p>I built out the mid-fidelity layouts and tested them with users. Through usability testing, I found that the specific wireframes I designed tended to have <strong style="color:var(--white); font-weight:500;">readability issues due to a lack of contrast</strong>, especially where text overlapped imagery or had low visual separation.</p>
+              <div class="shots one">
                 <figure>
                   <div class="frame">
                     <div class="frame-icon">&#9633;</div>
-                    <div class="frame-label">Slide 13 · Usability Testing &amp; Iteration</div>
-                    <div class="frame-hint">Replace src="files/YOUR-FILENAME-HERE.png"</div>
-                    <img src="files/YOUR-FILENAME-HERE.png" alt="Usability testing feedback and readability iteration" onerror="this.style.display='none'">
+                    <div class="frame-label">Mid-Fidelity Wireframes</div>
+                    <div class="frame-hint">files/midfi.jpg</div>
+                    <img src="files/midfi.jpg" alt="Mid-fidelity wireframes showing layouts prior to contrast and card cohesion updates" onerror="this.style.display='none'">
                   </div>
+                  <figcaption>files/midfi.jpg — mid-fidelity screens before addressing contrast and card cohesion.</figcaption>
                 </figure>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 06: High Fidelity -->
+          <div class="timeline-item">
+            <div class="timeline-dot">06</div>
+            <div class="timeline-body">
+              <h3>High fidelity</h3>
+              <p>The largest change I made from mid-fidelity to high-fidelity was fixing the <strong style="color:var(--white); font-weight:500;">readability and contrast issues</strong> uncovered in usability testing, and making the <strong style="color:var(--white); font-weight:500;">cards more cohesive overall with my team’s work</strong>.</p>
+              <div class="shots one">
                 <figure>
                   <div class="frame">
                     <div class="frame-icon">&#9633;</div>
-                    <div class="frame-label">Slide 14 · High-Fidelity Design</div>
-                    <div class="frame-hint">Replace src="files/YOUR-FILENAME-HERE.png"</div>
-                    <img src="files/YOUR-FILENAME-HERE.png" alt="High-fidelity design of the redesigned Visual SD website" onerror="this.style.display='none'">
+                    <div class="frame-label">High-Fidelity Design</div>
+                    <div class="frame-hint">files/hifi.jpg</div>
+                    <img src="files/hifi.jpg" alt="High-fidelity screens with improved contrast and cohesive card styling" onerror="this.style.display='none'">
                   </div>
+                  <figcaption>files/hifi.jpg — refined contrast for readability and unified card styling across the team’s screens.</figcaption>
                 </figure>
+              </div>
+
+              <!-- HIFI ALL SIDE-BY-SIDE SCROLL SECTION -->
+              <div class="sub-block" id="hifi-all">
+                <h4>High fidelity — full side-by-side view</h4>
+                <p>Scroll horizontally to view all high-fidelity screens side by side across the full site flow.</p>
+                <div class="hifi-all-box">
+                  <div class="hifi-all-toolbar">
+                    <span class="hifi-all-note">files/hifi-all.jpg · Scroll horizontally side by side</span>
+                    <div class="hifi-zoom-controls">
+                      <button class="hifi-zoom-btn" type="button" id="hifiZoomOut" aria-label="Zoom out high fidelity view">−</button>
+                      <button class="hifi-zoom-btn" type="button" id="hifiZoomReset" aria-label="Reset high fidelity zoom">100%</button>
+                      <button class="hifi-zoom-btn" type="button" id="hifiZoomIn" aria-label="Zoom in high fidelity view">+</button>
+                    </div>
+                  </div>
+                  <div class="hifi-all-scroll">
+                    <div class="hifi-all-track" id="hifiAllTrack">
+                      <img src="files/hifi-all.jpg" alt="Full side-by-side view of all high-fidelity screens for Visual SD" onerror="this.style.display='none'">
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 06 REFLECTION -->
+      <!-- REFLECTION -->
       <section id="reflection">
         <div class="section-eyebrow">
           <span>06 · Takeaways</span>
@@ -902,6 +1548,7 @@
           <li>Spend more time with real users in the research testing process.</li>
           <li>Create a lot of prototypes.</li>
           <li>Reach out for feedback!</li>
+          <li>Catch low-contrast readability issues early and align card components across the team for visual cohesion.</li>
         </ul>
         <p style="margin-top:1rem"><strong style="color:var(--white); font-weight:500;">Constraints:</strong> implementation &amp; hand-off process.</p>
         <div class="proj-tags">
@@ -913,7 +1560,7 @@
         </div>
       </section>
 
-      <!-- BOTTOM NAVIGATION (Slide 16) -->
+      <!-- BOTTOM NAVIGATION -->
       <div class="next-card">
         <div>
           <div class="next-label">Thank you!</div>
@@ -936,6 +1583,54 @@
     const navMenu = document.getElementById('navMenu');
     if (navToggle && navMenu) {
       navToggle.addEventListener('click', () => navMenu.classList.toggle('open'));
+    }
+
+    const iaTabs = document.querySelectorAll('.ia-tab');
+    const iaPanels = document.querySelectorAll('.ia-version');
+    iaTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.ia;
+        iaTabs.forEach((t) => t.classList.toggle('active', t === tab));
+        iaPanels.forEach((panel, index) => {
+          const show = target === 'all' || panel.dataset.iaPanel === target;
+          panel.classList.toggle('active', show);
+          panel.style.marginTop = (target === 'all' && index > 0) ? '1.75rem' : '0';
+        });
+      });
+    });
+
+    const hifiTrack = document.getElementById('hifiAllTrack');
+    const zoomInBtn = document.getElementById('hifiZoomIn');
+    const zoomOutBtn = document.getElementById('hifiZoomOut');
+    const zoomResetBtn = document.getElementById('hifiZoomReset');
+    const baseWidth = 1800;
+    let zoomScale = 1;
+
+    function updateHifiZoom() {
+      if (!hifiTrack) return;
+      hifiTrack.style.width = `${Math.round(baseWidth * zoomScale)}px`;
+      if (zoomResetBtn) zoomResetBtn.textContent = `${Math.round(zoomScale * 100)}%`;
+    }
+
+    if (zoomInBtn) {
+      zoomInBtn.addEventListener('click', () => {
+        zoomScale = Math.min(1.6, Number((zoomScale + 0.2).toFixed(2)));
+        updateHifiZoom();
+      });
+    }
+
+    if (zoomOutBtn) {
+      zoomOutBtn.addEventListener('click', () => {
+        zoomScale = Math.max(0.6, Number((zoomScale - 0.2).toFixed(2)));
+        updateHifiZoom();
+      });
+    }
+
+    if (zoomResetBtn) {
+      zoomResetBtn.addEventListener('click', () => {
+        zoomScale = 1;
+        updateHifiZoom();
+      });
     }
   </script>
 
