@@ -642,36 +642,33 @@
     }
 
     /* Single static timeline/tree for OLD IA */
-    .ia-old-static-tree {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      padding: 0.75rem 1rem;
-      background: rgba(255,255,255,0.015);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-    }
+    /* Compact no-scroll tree override for OLD IA */
+.ia-tree-grid.old-compact-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.45rem;
+  padding-top: 12px;
+}
 
-    .ia-old-branch {
-      margin-left: 1.15rem;
-      padding-left: 1rem;
-      border-left: 1px solid var(--border-hover);
-      margin-top: 0.35rem;
-      margin-bottom: 0.75rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-    }
+.ia-tree-grid.old-compact-grid .ia-node {
+  padding: 0.32rem 0.35rem;
+  font-size: 0.68rem;
+  line-height: 1.25;
+  border-radius: 6px;
+  width: 100%;
+  word-break: break-word;
+}
 
-    .ia-old-branch:last-child {
-      margin-bottom: 0;
-    }
+.ia-tree-grid.old-compact-grid .ia-arrow-down {
+  font-size: 0.68rem;
+  padding: 2px 0;
+}
 
-    .ia-old-branch-row {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
+@media (max-width: 720px) {
+  .ia-tree-grid.old-compact-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+}
 
     /* Tree layout for NEW - VERSION 1 & NEW (FINAL) */
     .ia-tree-grid {
@@ -853,7 +850,61 @@
       color: var(--text-dim);
       margin-top: 0.55rem;
     }
+/* Split-screen low-fi row with horizontal scroll on Who We Are */
+.lofi-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 1.1rem;
+  align-items: start;
+}
 
+.lofi-scroll-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.lofi-scroll-bar {
+  padding: 0.55rem 0.85rem;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.74rem;
+  color: var(--text-dim);
+}
+
+.lofi-scroll-track {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.75rem;
+  background: #141617;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-hover) var(--surface);
+}
+
+.lofi-scroll-inner {
+  width: 960px;
+  max-width: none;
+}
+
+.lofi-scroll-inner img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}
+
+@media (max-width: 900px) {
+  .lofi-split {
+    grid-template-columns: 1fr;
+  }
+}
     /* HIFI ALL SIDE-BY-SIDE SCROLL BOX */
     .hifi-all-box {
       margin-top: 0.9rem;
@@ -1268,62 +1319,69 @@
               </div>
 
               <div class="ia-board">
-                <!-- OLD (SINGLE STATIC TREE) -->
-                <div class="ia-version active" data-ia-panel="old">
-                  <div class="ia-version-head">
-                    <span class="ia-pill">Old</span>
-                    <span class="ia-meta-note">Static original site hierarchy</span>
+                
+               <!-- OLD (TREE LAYOUT MIMICKING NEW IA, COMPACT NO-SCROLL) -->
+              <div class="ia-version active" data-ia-panel="old">
+                <div class="ia-version-head">
+                  <span class="ia-pill">Old</span>
+                  <span class="ia-meta-note">Original site hierarchy in compact tree view</span>
+                </div>
+                <div class="ia-root-block">
+                  <div class="ia-node root">Home page</div>
+                  <div class="ia-stem"></div>
+                </div>
+                <div class="ia-tree-grid old-compact-grid">
+                  <div class="ia-col">
+                    <div class="ia-chain">
+                      <div class="ia-node primary">News</div>
+                    </div>
                   </div>
-                  <div class="ia-old-static-tree">
-                    <div class="ia-node root">Home page</div>
-                    <div class="ia-old-branch">
-                      <div class="ia-old-branch-row">
-                        <span class="ia-branch-glyph">↳</span>
-                        <div class="ia-node primary">News</div>
-                      </div>
-
-                      <div class="ia-old-branch-row">
-                        <span class="ia-branch-glyph">↳</span>
-                        <div class="ia-node primary">Gallery + Design</div>
-                      </div>
-                      <div class="ia-old-branch">
-                        <div class="ia-old-branch-row"><span class="ia-branch-glyph">↳</span><div class="ia-node leaf">Exhibitions</div></div>
-                        <div class="ia-old-branch-row"><span class="ia-branch-glyph">↳</span><div class="ia-node leaf">Murals</div></div>
-                        <div class="ia-old-branch-row"><span class="ia-branch-glyph">↳</span><div class="ia-node leaf">Commission paintings</div></div>
-                        <div class="ia-old-branch-row"><span class="ia-branch-glyph">↳</span><div class="ia-node leaf">Events</div></div>
-                      </div>
-
-                      <div class="ia-old-branch-row">
-                        <span class="ia-branch-glyph">↳</span>
-                        <div class="ia-node primary">Art + Supply</div>
-                      </div>
-                      <div class="ia-old-branch">
-                        <div class="ia-old-branch-row"><span class="ia-branch-glyph">↳</span><div class="ia-node leaf">Supplies</div></div>
-                        <div class="ia-old-branch-row"><span class="ia-branch-glyph">↳</span><div class="ia-node leaf">Visual public art project</div></div>
-                        <div class="ia-old-branch-row"><span class="ia-branch-glyph">↳</span><div class="ia-node leaf">Live art block</div></div>
-                      </div>
-
-                      <div class="ia-old-branch-row">
-                        <span class="ia-branch-glyph">↳</span>
-                        <div class="ia-node primary">About</div>
-                      </div>
-                      <div class="ia-old-branch">
-                        <div class="ia-old-branch-row"><span class="ia-branch-glyph">↳</span><div class="ia-node leaf">Visual</div></div>
-                        <div class="ia-old-branch-row"><span class="ia-branch-glyph">↳</span><div class="ia-node leaf">Who We Are</div></div>
-                      </div>
-
-                      <div class="ia-old-branch-row">
-                        <span class="ia-branch-glyph">↳</span>
-                        <div class="ia-node primary">Contact</div>
-                      </div>
-
-                      <div class="ia-old-branch-row">
-                        <span class="ia-branch-glyph">↳</span>
-                        <div class="ia-node primary">Exhibitions</div>
-                      </div>
+                  <div class="ia-col">
+                    <div class="ia-chain">
+                      <div class="ia-node primary">Gallery + Design</div>
+                      <div class="ia-arrow-down">↓</div>
+                      <div class="ia-node leaf">Exhibitions</div>
+                      <div class="ia-arrow-down">↓</div>
+                      <div class="ia-node leaf">Murals</div>
+                      <div class="ia-arrow-down">↓</div>
+                      <div class="ia-node leaf">Commission paintings</div>
+                      <div class="ia-arrow-down">↓</div>
+                      <div class="ia-node leaf">Events</div>
+                    </div>
+                  </div>
+                  <div class="ia-col">
+                    <div class="ia-chain">
+                      <div class="ia-node primary">Art + Supply</div>
+                      <div class="ia-arrow-down">↓</div>
+                      <div class="ia-node leaf">Supplies</div>
+                      <div class="ia-arrow-down">↓</div>
+                      <div class="ia-node leaf">Visual public art project</div>
+                      <div class="ia-arrow-down">↓</div>
+                      <div class="ia-node leaf">Live art block</div>
+                    </div>
+                  </div>
+                  <div class="ia-col">
+                    <div class="ia-chain">
+                      <div class="ia-node primary">About</div>
+                      <div class="ia-arrow-down">↓</div>
+                      <div class="ia-node leaf">Visual</div>
+                      <div class="ia-arrow-down">↓</div>
+                      <div class="ia-node leaf">Who We Are</div>
+                    </div>
+                  </div>
+                  <div class="ia-col">
+                    <div class="ia-chain">
+                      <div class="ia-node primary">Contact</div>
+                    </div>
+                  </div>
+                  <div class="ia-col">
+                    <div class="ia-chain">
+                      <div class="ia-node primary">Exhibitions</div>
                     </div>
                   </div>
                 </div>
+              </div>
+                    
 
                 <!-- NEW - VERSION 1 -->
                 <div class="ia-version active" data-ia-panel="new-v1" style="margin-top: 1.75rem;">
@@ -1389,7 +1447,7 @@
                 <div class="ia-version active" data-ia-panel="new-final" style="margin-top: 1.75rem;">
                   <div class="ia-version-head">
                     <span class="ia-pill pink">New (Final)</span>
-                    <span class="ia-meta-note">Consolidated final hierarchy</span>
+                    <span class="ia-meta-note">Consolidated final hierarchy after feedback from the client</span>
                   </div>
                   <div class="ia-root-block">
                     <div class="ia-node root pink-root">Home page</div>
@@ -1445,30 +1503,36 @@
             </div>
           </div>
 
-          <!-- Step 04: Low Fidelity -->
+                    <!-- Step 04: Low Fidelity -->
           <div class="timeline-item">
             <div class="timeline-dot">04</div>
             <div class="timeline-body">
               <h3>Low fidelity</h3>
-              <p>In the low-fidelity wireframes, I played with geometric shapes to break up sections and create visual rhythm, and experimented with different navigation bar styles across the murals layouts.</p>
-              <div class="shots">
+              <p>In the low-fidelity wireframes, I played with geometric shapes to break up sections and create visual rhythm, and experimented with different navigation bar styles across the murals layouts[cite: 9, 10].</p>
+              <div class="lofi-split">
                 <figure>
-                  <div class="frame">
-                    <div class="frame-icon">&#9633;</div>
-                    <div class="frame-label">Who We Are — Low Fidelity</div>
-                    <div class="frame-hint">files/whoweare-lofi.jpg</div>
-                    <img src="files/whoweare-lofi.jpg" alt="Low-fidelity wireframes exploring geometric shapes for the Who We Are section" onerror="this.style.display='none'">
+                  <div class="lofi-scroll-card">
+                    <div class="lofi-scroll-bar">
+                      <span>Who We Are — Low Fidelity</span>
+                      <span>Scroll horizontally →</span>
+                    </div>
+                    <div class="lofi-scroll-track">
+                      <div class="lofi-scroll-inner">
+                        <img src="files/whoweare-lofi.jpg" alt="Low-fidelity wireframes exploring geometric shapes for the Who We Are section"[cite: 9]>
+                      </div>
+                    </div>
                   </div>
-                  <figcaption>files/whoweare-lofi.jpg — experimenting with geometric shapes and angled blocks.</figcaption>
+                  <figcaption>files/whoweare-lofi.jpg — experimenting with geometric shapes and angled blocks[cite: 9].</figcaption>
                 </figure>
+
                 <figure>
                   <div class="frame">
                     <div class="frame-icon">&#9633;</div>
                     <div class="frame-label">Murals — Low Fidelity</div>
                     <div class="frame-hint">files/murals-lofi.jpg</div>
-                    <img src="files/murals-lofi.jpg" alt="Low-fidelity wireframes exploring navigation bar styles for the Murals section" onerror="this.style.display='none'">
+                    <img src="files/murals-lofi.jpg" alt="Low-fidelity wireframes exploring navigation bar styles for the Murals section" onerror="this.style.display='none'"[cite: 10]>
                   </div>
-                  <figcaption>files/murals-lofi.jpg — playing around with navigation bar styles in the murals section.</figcaption>
+                  <figcaption>files/murals-lofi.jpg — playing around with navigation bar styles in the murals section[cite: 10].</figcaption>
                 </figure>
               </div>
             </div>
@@ -1479,7 +1543,6 @@
             <div class="timeline-dot">05</div>
             <div class="timeline-body">
               <h3>Mid-fidelity</h3>
-              <p>I built out the mid-fidelity layouts and tested them with users. Through usability testing, I found that the specific wireframes I designed tended to have <strong style="color:var(--white); font-weight:500;">readability issues due to a lack of contrast</strong>, especially where text overlapped imagery or had low visual separation.</p>
               <div class="shots one">
                 <figure>
                   <div class="frame">
@@ -1488,7 +1551,7 @@
                     <div class="frame-hint">files/midfi.jpg</div>
                     <img src="files/midfi.jpg" alt="Mid-fidelity wireframes showing layouts prior to contrast and card cohesion updates" onerror="this.style.display='none'">
                   </div>
-                  <figcaption>files/midfi.jpg — mid-fidelity screens before addressing contrast and card cohesion.</figcaption>
+                  <figcaption>Mid-fidelity wireframes incorporating images and color.</figcaption>
                 </figure>
               </div>
             </div>
@@ -1499,7 +1562,7 @@
             <div class="timeline-dot">06</div>
             <div class="timeline-body">
               <h3>High fidelity</h3>
-              <p>The largest change I made from mid-fidelity to high-fidelity was fixing the <strong style="color:var(--white); font-weight:500;">readability and contrast issues</strong> uncovered in usability testing, and making the <strong style="color:var(--white); font-weight:500;">cards more cohesive overall with my team’s work</strong>.</p>
+              <p>The largest changes made from mid-fidelity to high-fidelity was fixing the <strong style="color:var(--white); font-weight:500;">readability and contrast issues</strong> uncovered in usability testing, and making the <strong style="color:var(--white); font-weight:500;">cards more cohesive overall with my team’s work</strong>.</p>
               <div class="shots one">
                 <figure>
                   <div class="frame">
@@ -1508,17 +1571,16 @@
                     <div class="frame-hint">files/hifi.jpg</div>
                     <img src="files/hifi.jpg" alt="High-fidelity screens with improved contrast and cohesive card styling" onerror="this.style.display='none'">
                   </div>
-                  <figcaption>files/hifi.jpg — refined contrast for readability and unified card styling across the team’s screens.</figcaption>
+                  <figcaption>Refined contrast for readability and added cards for cohesive styling across the team’s screens.</figcaption>
                 </figure>
               </div>
 
               <!-- HIFI ALL SIDE-BY-SIDE SCROLL SECTION -->
               <div class="sub-block" id="hifi-all">
                 <h4>High fidelity — full side-by-side view</h4>
-                <p>Scroll horizontally to view all high-fidelity screens side by side across the full site flow.</p>
+                <p>Scroll horizontally to view the final high-fidelity screens</p>
                 <div class="hifi-all-box">
                   <div class="hifi-all-toolbar">
-                    <span class="hifi-all-note">files/hifi-all.jpg · Scroll horizontally side by side</span>
                     <div class="hifi-zoom-controls">
                       <button class="hifi-zoom-btn" type="button" id="hifiZoomOut" aria-label="Zoom out high fidelity view">−</button>
                       <button class="hifi-zoom-btn" type="button" id="hifiZoomReset" aria-label="Reset high fidelity zoom">100%</button>
@@ -1527,7 +1589,7 @@
                   </div>
                   <div class="hifi-all-scroll">
                     <div class="hifi-all-track" id="hifiAllTrack">
-                      <img src="files/hifi-all.jpg" alt="Full side-by-side view of all high-fidelity screens for Visual SD" onerror="this.style.display='none'">
+                      <img src="files/hifi-all.png" alt="Full side-by-side view of all high-fidelity screens for Visual SD" onerror="this.style.display='none'">
                     </div>
                   </div>
                 </div>
