@@ -152,7 +152,7 @@
     .section-label {
       max-width: 1300px;
       margin: 0 auto;
-      padding: 3rem 20px 1.2rem;
+      padding: 3rem 3rem 1.2rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -205,7 +205,6 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      align-items: flex-start;
       padding: calc(var(--nav-height) + 4rem) 3rem 3.5rem;
       position: relative;
       overflow: hidden;
@@ -242,9 +241,15 @@
       pointer-events: none;
     }
 
-    .hero-content {
+    .hero-inner {
       position: relative;
       z-index: 1;
+      max-width: 1300px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hero-content {
       max-width: 760px;
     }
 
@@ -278,7 +283,7 @@
     .featured-wrap {
       max-width: 1300px;
       margin: 0 auto;
-      padding: 0 20px 36px;
+      padding: 0 3rem 36px;
     }
 
     .featured-card {
@@ -415,7 +420,7 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 20px;
-      padding: 0 20px 60px;
+      padding: 0 3rem 60px;
     }
 
     .proj-card {
@@ -604,11 +609,13 @@
       #grad1 { padding: calc(var(--nav-height) + 3rem) 1.5rem 3rem; }
       .hero-blob { display: none; }
 
+      .section-label { padding: 2.5rem 1.5rem 1rem; }
+      .featured-wrap { padding: 0 1.5rem 36px; }
       .featured-card { grid-template-columns: 1fr; }
       .featured-preview { min-height: 240px; }
       .featured-body { padding: 1.6rem; }
 
-      .proj-grid { grid-template-columns: 1fr; padding: 0 16px 60px; }
+      .proj-grid { grid-template-columns: 1fr; padding: 0 1.5rem 60px; }
     }
 
     @media (max-width: 600px) {
@@ -637,11 +644,13 @@
         <path d="M300,180 C330,220 335,270 285,310 C235,350 165,340 125,290 C85,240 105,170 155,130 C205,90 270,140 300,180Z" fill="none" stroke="#9db4c0" stroke-width="0.8" opacity="0.5"/>
       </svg>
 
-      <div class="hero-content">
-        <div class="hero-eyebrow">UI/UX Designer</div>
-        <h1>Isabelle<br>Wu</h1>
-        <p class="header">Hi! I'm currently a UC San Diego student studying Human Computer Interaction and Machine Learning! I'm passionate about the intersection of design and technology, trying to create inclusive and unique user experiences!</p>
-        <div class="hero-line"></div>
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="hero-eyebrow">UI/UX Designer</div>
+          <h1>Isabelle<br>Wu</h1>
+          <p class="header">Hi! I'm currently a UC San Diego student studying Human Computer Interaction and Machine Learning! I'm passionate about the intersection of design and technology, trying to create inclusive and unique user experiences!</p>
+          <div class="hero-line"></div>
+        </div>
       </div>
     </section>
 
@@ -697,15 +706,16 @@
       </a>
     </div>
 
-    <!-- SELECTED WORK (Zenn removed) -->
+    <!-- SELECTED WORK -->
     <div class="section-label">
       <div class="section-label-left">
         <span>Selected Work</span>
         <div class="section-label-line"></div>
       </div>
+      <a class="section-more-link" href="more.html">More Work &amp; Art →</a>
     </div>
 
-    <div class="proj-grid" style="padding-bottom: 36px;">
+    <div class="proj-grid">
       <!-- Footprint -->
       <a class="proj-card" href="case-study-footprint.html">
         <div class="proj-preview">
@@ -748,61 +758,6 @@
             <span class="proj-tag purple">FigJam</span>
             <span class="proj-tag">Mobile</span>
             <span class="proj-tag">UI Design</span>
-          </div>
-        </div>
-      </a>
-    </div>
-
-    <!-- COGS3 WEB PROJECTS -->
-    <div class="section-label">
-      <div class="section-label-left">
-        <span>COGS3 Projects</span>
-        <div class="section-label-line"></div>
-      </div>
-      <a class="section-more-link" href="more.html">More Work &amp; Art →</a>
-    </div>
-
-    <div class="proj-grid">
-      <a class="proj-card" href="Lab03_studyBuddy/WuLab3.html" target="_blank" rel="noopener">
-        <div class="proj-preview">
-          <img class="proj-thumb" src="files/studybuddypreview.png" alt="Study Buddy preview" onerror="this.style.display='none'">
-          <div class="proj-placeholder placeholder-web"></div>
-          <div class="proj-overlay">
-            <div class="proj-badge"><span class="proj-dot"></span> View Project</div>
-          </div>
-        </div>
-        <div class="proj-card-body">
-          <div class="proj-card-top">
-            <span class="proj-card-title">Study Buddy Website</span>
-            <span class="proj-arrow">↗</span>
-          </div>
-          <p class="proj-card-desc">A website to pair tutors &amp; learners together.</p>
-          <div class="proj-tags">
-            <span class="proj-tag accent">HTML</span>
-            <span class="proj-tag">CSS</span>
-            <span class="proj-tag">Web</span>
-          </div>
-        </div>
-      </a>
-
-      <a class="proj-card" href="Lab06_dice_wedding/weddingPlanner/weddingPlanner_index.html" target="_blank" rel="noopener">
-        <div class="proj-preview">
-          <img class="proj-thumb" src="files/weddingplanner.png" alt="Wedding Planner preview" onerror="this.style.display='none'">
-          <div class="proj-placeholder placeholder-web"></div>
-          <div class="proj-overlay">
-            <div class="proj-badge"><span class="proj-dot"></span> View Project</div>
-          </div>
-        </div>
-        <div class="proj-card-body">
-          <div class="proj-card-top">
-            <span class="proj-card-title">Wedding Planner Website</span>
-            <span class="proj-arrow">↗</span>
-          </div>
-          <p class="proj-card-desc">Helping people plan their dream weddings.</p>
-          <div class="proj-tags">
-            <span class="proj-tag accent">JavaScript</span>
-            <span class="proj-tag">HTML</span>
-            <span class="proj-tag">Web</span>
           </div>
         </div>
       </a>
