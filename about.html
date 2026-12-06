@@ -247,7 +247,10 @@
       overflow: hidden;
       transition: border-color var(--ease), width 0.5s ease, height 0.5s ease, border-radius 0.5s ease;
       outline: none;
+      cursor: pointer;
     }
+
+    .carousel-frame:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
     /* Wider organic blob for horizontal photos */
     .travel-carousel.is-landscape .carousel-frame {
@@ -281,31 +284,9 @@
     .carousel-frame:hover .carousel-slide img,
     .carousel-frame:focus-visible .carousel-slide img { filter: grayscale(0%) brightness(1); }
 
-    .carousel-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 2;
-      width: 34px; height: 34px;
-      border-radius: 50%;
-      border: 1px solid var(--border-hover);
-      background: rgba(17,18,19,0.7);
-      backdrop-filter: blur(6px);
-      color: var(--white);
-      font-size: 1.3rem;
-      line-height: 1;
-      cursor: pointer;
-      opacity: 0;
-      transition: opacity var(--ease), border-color var(--ease);
-    }
-
-    .carousel-btn.prev { left: 10px; }
-    .carousel-btn.next { right: 10px; }
-    .carousel-btn:hover { border-color: var(--accent); }
-    .carousel-frame:hover .carousel-btn,
-    .carousel-frame:focus-within .carousel-btn { opacity: 1; }
 
     .carousel-caption {
+      font-family: 'Inter', sans-serif;
       min-height: 1.6em;
       margin-top: 0.9rem;
       text-align: center;
@@ -330,6 +311,7 @@
     }
 
     .carousel-label {
+      font-family: 'Inter', sans-serif;
       font-size: 0.68rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
@@ -337,7 +319,7 @@
     }
 
     .carousel-dots { display: flex; gap: 6px; }
-    .carousel-dots[hidden], .carousel-btn[hidden] { display: none; }
+    .carousel-dots[hidden] { display: none; }
 
     .carousel-dot {
       width: 7px; height: 7px;
@@ -353,7 +335,6 @@
 
     /* Touch screens can't hover, so keep arrows and captions visible there */
     @media (hover: none) {
-      .carousel-btn { opacity: 1; }
       .travel-carousel .carousel-caption { opacity: 1; transform: none; }
     }
 
@@ -515,28 +496,26 @@
             When I'm not designing, I'm usually hiking outdoors, baking, trying new food, exploring new places, or hanging out with friends and family.
           </p>
         </div>
-        <div class="intro-image travel-carousel" id="travelCarousel" aria-roledescription="carousel" aria-label="Some of my travels">
+        <div class="intro-image travel-carousel" id="travelCarousel" aria-roledescription="carousel" aria-label="My travels on film">
           <div class="carousel-stage">
-          <div class="carousel-frame" tabindex="0">
-            <figure class="carousel-slide active" data-caption="Me and my mom in Spain!">
-              <img src="files/me.jpg" alt="Isabelle and her mom under a stone archway in Spain">
+          <div class="carousel-frame" tabindex="0" role="button" aria-label="Show next photo">
+            <figure class="carousel-slide active" data-caption="Ronda, Spain">
+              <img src="files/me.jpg" alt="Isabelle and her mom under a stone archway in Ronda, Spain">
             </figure>
-            <figure class="carousel-slide" data-caption="Me at the suspension bridge" data-shape="landscape">
+            <figure class="carousel-slide" data-caption="Vancouver, Canada" data-shape="landscape">
               <img src="files/vancouver.jpg" alt="Isabelle standing in a flower-covered frame at Capilano Suspension Bridge Park in Vancouver" loading="lazy">
             </figure>
-            <figure class="carousel-slide" data-caption="Me in China">
-              <img src="files/china.jpg" alt="Isabelle sitting on a carved stone ledge beside red and gold palace doors in China" loading="lazy">
+            <figure class="carousel-slide" data-caption="Beijing, China">
+              <img src="files/china.jpg" alt="Isabelle sitting on a carved stone ledge beside red and gold palace doors in Beijing, China" loading="lazy">
             </figure>
-            <figure class="carousel-slide" data-caption="Me on my most recent trip to Banff!">
+            <figure class="carousel-slide" data-caption="Banff, Canada">
               <img src="files/banff.jpg" alt="Isabelle standing on rocks in front of a tall waterfall in Banff" loading="lazy">
             </figure>
-            <button class="carousel-btn prev" type="button" aria-label="Previous photo">&#8249;</button>
-            <button class="carousel-btn next" type="button" aria-label="Next photo">&#8250;</button>
           </div>
           </div>
-          <p class="carousel-caption" aria-live="polite">Me and my mom in Spain!</p>
+          <p class="carousel-caption" aria-live="polite">Ronda, Spain</p>
           <div class="carousel-footer">
-            <span class="carousel-label">Some of my travels</span>
+            <span class="carousel-label">My travels on film</span>
             <div class="carousel-dots" role="tablist"></div>
           </div>
         </div>
@@ -601,8 +580,6 @@
       const frame = root.querySelector('.carousel-frame');
       const caption = root.querySelector('.carousel-caption');
       const dotsWrap = root.querySelector('.carousel-dots');
-      const prev = root.querySelector('.prev');
-      const next = root.querySelector('.next');
       let slides = Array.from(root.querySelectorAll('.carousel-slide'));
       let index = 0;
 
@@ -615,7 +592,6 @@
         caption.textContent = slides[index] ? slides[index].dataset.caption : '';
         root.classList.toggle('is-landscape', !!slides[index] && slides[index].dataset.shape === 'landscape');
         const multi = slides.length > 1;
-        prev.hidden = next.hidden = !multi;
         dotsWrap.hidden = !multi;
       }
 
@@ -647,11 +623,11 @@
         else img.addEventListener('error', drop);
       });
 
-      prev.addEventListener('click', () => go(-1));
-      next.addEventListener('click', () => go(1));
+      // Click or tap the photo to see the next one
+      frame.addEventListener('click', () => { if (slides.length > 1) go(1); });
       frame.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft') go(-1);
-        if (e.key === 'ArrowRight') go(1);
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
       });
       const show = () => root.classList.add('show-caption');
       const hide = () => root.classList.remove('show-caption');
