@@ -223,21 +223,138 @@
 
     .intro-image {
       flex-shrink: 0;
-      width: 260px;
+      width: 320px;
+      --portrait-w: 260px;
+      --stage-h: 390px;
+      --landscape-h: 236px;
     }
 
-    .intro-image img {
-      width: 100%;
+    /* TRAVEL CAROUSEL */
+    /* Fixed-height stage so the caption doesn't jump when the frame changes shape */
+    .carousel-stage {
+      height: var(--stage-h);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .carousel-frame {
+      position: relative;
+      width: var(--portrait-w);
+      height: var(--stage-h);
       border-radius: 50% 40% 50% 40% / 40% 50% 40% 50%;
       border: 1px solid var(--border);
-      filter: grayscale(20%) brightness(0.9);
-      transition: filter var(--ease), border-color var(--ease);
-      display: block;
+      overflow: hidden;
+      transition: border-color var(--ease), width 0.5s ease, height 0.5s ease, border-radius 0.5s ease;
+      outline: none;
     }
 
-    .intro-image img:hover {
-      filter: grayscale(0%) brightness(1);
-      border-color: var(--accent);
+    /* Wider organic blob for horizontal photos */
+    .travel-carousel.is-landscape .carousel-frame {
+      width: 100%;
+      height: var(--landscape-h);
+      border-radius: 45% 55% 50% 50% / 55% 45% 55% 45%;
+    }
+
+    .carousel-frame:hover,
+    .carousel-frame:focus-visible { border-color: var(--accent); }
+
+    .carousel-slide {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .carousel-slide.active { opacity: 1; }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(20%) brightness(0.9);
+      transition: filter var(--ease);
+    }
+
+    .carousel-frame:hover .carousel-slide img,
+    .carousel-frame:focus-visible .carousel-slide img { filter: grayscale(0%) brightness(1); }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-hover);
+      background: rgba(17,18,19,0.7);
+      backdrop-filter: blur(6px);
+      color: var(--white);
+      font-size: 1.3rem;
+      line-height: 1;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity var(--ease), border-color var(--ease);
+    }
+
+    .carousel-btn.prev { left: 10px; }
+    .carousel-btn.next { right: 10px; }
+    .carousel-btn:hover { border-color: var(--accent); }
+    .carousel-frame:hover .carousel-btn,
+    .carousel-frame:focus-within .carousel-btn { opacity: 1; }
+
+    .carousel-caption {
+      min-height: 1.6em;
+      margin-top: 0.9rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--white);
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity var(--ease), transform var(--ease);
+    }
+
+    .travel-carousel.show-caption .carousel-caption {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .carousel-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 0.4rem;
+    }
+
+    .carousel-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .carousel-dots { display: flex; gap: 6px; }
+    .carousel-dots[hidden], .carousel-btn[hidden] { display: none; }
+
+    .carousel-dot {
+      width: 7px; height: 7px;
+      padding: 0;
+      border-radius: 50%;
+      border: none;
+      background: var(--border-hover);
+      cursor: pointer;
+      transition: background var(--ease), transform var(--ease);
+    }
+
+    .carousel-dot.active { background: var(--accent); transform: scale(1.2); }
+
+    /* Touch screens can't hover, so keep arrows and captions visible there */
+    @media (hover: none) {
+      .carousel-btn { opacity: 1; }
+      .travel-carousel .carousel-caption { opacity: 1; transform: none; }
     }
 
     /* VALUES */
@@ -363,7 +480,7 @@
       .nav-menu.open { display: flex; }
 
       .intro-inner { flex-direction: column-reverse; gap: 2.5rem; }
-      .intro-image { width: 180px; align-self: center; }
+      .intro-image { width: 280px; align-self: center; --portrait-w: 220px; --stage-h: 330px; --landscape-h: 200px; }
       .values-grid { grid-template-columns: 1fr; }
       #gradient { padding: calc(var(--nav-height) + 3rem) 1.5rem 3rem; }
       .about-page-section { padding: 4rem 1.5rem; }
@@ -395,11 +512,33 @@
             Before UI/UX, I spent most of my life making traditional art (you can find some on my <a href="more.html">More</a> page). Design gave me a way to bring an analytical lens to that creative side, and it's what made me so curious about creating accessible designs.<br><br>
             On campus, I'm part of a design community where I lead workshops and help plan events that connect students with designers working in the industry.<br><br>
             Beyond design, I'm a contract consultant with Triton Consulting Group, helping local organizations drive lasting impact. I also work in marketing for UC San Diego Athletics, where I help increase student engagement through running in-game promotions.<br><br>
-            When I'm not designing, I'm usually exploring new places in San Diego, baking, trying new food, or hanging out with friends and family.
+            When I'm not designing, I'm usually hiking outdoors, baking, trying new food, exploring new places, or hanging out with friends and family.
           </p>
         </div>
-        <div class="intro-image">
-          <img src="files/me.jpg" alt="Isabelle Wu" onerror="this.style.display='none'">
+        <div class="intro-image travel-carousel" id="travelCarousel" aria-roledescription="carousel" aria-label="Some of my travels">
+          <div class="carousel-stage">
+          <div class="carousel-frame" tabindex="0">
+            <figure class="carousel-slide active" data-caption="Me and my mom in Spain!">
+              <img src="files/me.jpg" alt="Isabelle and her mom under a stone archway in Spain">
+            </figure>
+            <figure class="carousel-slide" data-caption="Me at the suspension bridge" data-shape="landscape">
+              <img src="files/vancouver.jpg" alt="Isabelle standing in a flower-covered frame at Capilano Suspension Bridge Park in Vancouver" loading="lazy">
+            </figure>
+            <figure class="carousel-slide" data-caption="Me in China">
+              <img src="files/china.jpg" alt="Isabelle sitting on a carved stone ledge beside red and gold palace doors in China" loading="lazy">
+            </figure>
+            <figure class="carousel-slide" data-caption="Me on my most recent trip to Banff!">
+              <img src="files/banff.jpg" alt="Isabelle standing on rocks in front of a tall waterfall in Banff" loading="lazy">
+            </figure>
+            <button class="carousel-btn prev" type="button" aria-label="Previous photo">&#8249;</button>
+            <button class="carousel-btn next" type="button" aria-label="Next photo">&#8250;</button>
+          </div>
+          </div>
+          <p class="carousel-caption" aria-live="polite">Me and my mom in Spain!</p>
+          <div class="carousel-footer">
+            <span class="carousel-label">Some of my travels</span>
+            <div class="carousel-dots" role="tablist"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -455,6 +594,74 @@
         navToggle.setAttribute('aria-expanded', String(open));
       });
     }
+    // Travel carousel
+    (function () {
+      const root = document.getElementById('travelCarousel');
+      if (!root) return;
+      const frame = root.querySelector('.carousel-frame');
+      const caption = root.querySelector('.carousel-caption');
+      const dotsWrap = root.querySelector('.carousel-dots');
+      const prev = root.querySelector('.prev');
+      const next = root.querySelector('.next');
+      let slides = Array.from(root.querySelectorAll('.carousel-slide'));
+      let index = 0;
+
+      function render() {
+        slides.forEach((s, i) => s.classList.toggle('active', i === index));
+        dotsWrap.querySelectorAll('.carousel-dot').forEach((d, i) => {
+          d.classList.toggle('active', i === index);
+          d.setAttribute('aria-selected', String(i === index));
+        });
+        caption.textContent = slides[index] ? slides[index].dataset.caption : '';
+        root.classList.toggle('is-landscape', !!slides[index] && slides[index].dataset.shape === 'landscape');
+        const multi = slides.length > 1;
+        prev.hidden = next.hidden = !multi;
+        dotsWrap.hidden = !multi;
+      }
+
+      function buildDots() {
+        dotsWrap.innerHTML = '';
+        slides.forEach((s, i) => {
+          const d = document.createElement('button');
+          d.type = 'button';
+          d.className = 'carousel-dot';
+          d.setAttribute('role', 'tab');
+          d.setAttribute('aria-label', s.dataset.caption);
+          d.addEventListener('click', () => { index = i; render(); });
+          dotsWrap.appendChild(d);
+        });
+      }
+
+      function go(step) { index = (index + step + slides.length) % slides.length; render(); }
+
+      // Drop any photo that fails to load so the carousel never shows a blank slide
+      slides.forEach((s) => {
+        const img = s.querySelector('img');
+        const drop = () => {
+          s.remove();
+          slides = slides.filter((x) => x !== s);
+          index = Math.min(index, Math.max(slides.length - 1, 0));
+          buildDots(); render();
+        };
+        if (img.complete && img.naturalWidth === 0) drop();
+        else img.addEventListener('error', drop);
+      });
+
+      prev.addEventListener('click', () => go(-1));
+      next.addEventListener('click', () => go(1));
+      frame.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') go(-1);
+        if (e.key === 'ArrowRight') go(1);
+      });
+      const show = () => root.classList.add('show-caption');
+      const hide = () => root.classList.remove('show-caption');
+      frame.addEventListener('mouseenter', show);
+      frame.addEventListener('mouseleave', hide);
+      frame.addEventListener('focusin', show);
+      frame.addEventListener('focusout', hide);
+
+      buildDots(); render();
+    })();
   </script>
 
 </body>
