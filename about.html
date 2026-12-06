@@ -174,6 +174,8 @@
     }
 
     .intro-text { flex: 1; }
+    .intro-text p a { color: var(--accent); text-underline-offset: 3px; }
+    .intro-text p a:hover { color: var(--white); }
 
     .intro-eyebrow {
       font-family: 'Inter', sans-serif;
@@ -372,10 +374,10 @@
 
   <nav class="site-nav">
     <a class="nav-brand" href="index.html">Isabelle Wu</a>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">&#9776;</button>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navMenu">&#9776;</button>
     <ul class="nav-menu" id="navMenu">
       <li><a href="index.html" class="nav-link">Home</a></li>
-      <li><a href="about.html" class="nav-link active">About</a></li>
+      <li><a href="about.html" class="nav-link active" aria-current="page">About</a></li>
       <li><a href="more.html" class="nav-link">More</a></li>
       <li><a href="https://drive.google.com/file/d/1rFc9STaBtEEP-4EJWbepG_VdhexT99zh/view?usp=sharing" target="_blank" rel="noopener" class="nav-link">Resume</a></li>
     </ul>
@@ -389,10 +391,10 @@
           <div class="intro-eyebrow">About Me</div>
           <h2>Nice to<br><span>meet you.</span></h2>
           <p>
-            I'm Isabelle Wu, an aspiring UI/UX designer with a passion for creating innovative designs that improve the world around us.<br><br>
-            Currently, I'm a student at UC San Diego pursuing a degree in Cognitive Science specializing in Machine Learning and minoring in Design. Through my studies and personal projects, I aim to develop user-centered designs that enhance user experiences and solve real-world problems.<br><br>
-            I'm an analytical designer at heart — UI/UX gave me exactly what I was looking for: a way to merge creativity with problem-solving. I've joined a community of designers at UC San Diego, leading workshops and planning industry events to bridge the gap between industry and students.<br><br>
-            When I'm not designing, I enjoy exploring new places, baking, trying out different cuisines, and spending time with friends and family.
+            I'm Isabelle Wu, a UI/UX designer and a Cognitive Science student at UC San Diego, specializing in Machine Learning with a minor in Design.<br><br>
+            Before UI/UX, I spent most of my time making art (charcoal, color pencil, acrylic; there's some on my <a href="more.html">More</a> page). Design gave me a way to keep making things while also digging into why something is confusing and how to fix it. I like starting with interviews and usability tests, because watching someone use a design shows me things I'd never catch on my own.<br><br>
+            On campus, I'm part of a design community where I lead workshops and help plan events that connect students with designers working in the industry.<br><br>
+            When I'm not designing, I'm usually exploring new places, baking, trying new food, or hanging out with friends and family.
           </p>
         </div>
         <div class="intro-image">
@@ -415,7 +417,7 @@
             <div class="value-icon">&#9733;</div>
             <p>
               <strong>Design with intention.</strong>
-              Every decision should serve a purpose — for the user, the product, and the world it lives in.
+              If I can't explain why something is on the screen, it probably shouldn't be there.
             </p>
           </div>
 
@@ -423,7 +425,7 @@
             <div class="value-icon">&#9733;</div>
             <p>
               <strong>Eager to learn.</strong>
-              Design is always evolving, and so am I. I seek out new perspectives, tools, and challenges constantly.
+              I ask for feedback early and often, and I'd rather hear what's not working while there's still time to fix it.
             </p>
           </div>
 
@@ -431,7 +433,7 @@
             <div class="value-icon">&#9733;</div>
             <p>
               <strong>Clear communication.</strong>
-              Great design is only as strong as the thinking behind it — and how well that thinking is shared.
+              A good design can still go nowhere if I can't explain the thinking behind it, so I try to show my work.
             </p>
           </div>
         </div>
@@ -447,7 +449,10 @@
     const navToggle = document.getElementById('navToggle');
     const navMenu = document.getElementById('navMenu');
     if (navToggle && navMenu) {
-      navToggle.addEventListener('click', () => navMenu.classList.toggle('open'));
+      navToggle.addEventListener('click', () => {
+        const open = navMenu.classList.toggle('open');
+        navToggle.setAttribute('aria-expanded', String(open));
+      });
     }
   </script>
 
