@@ -242,6 +242,14 @@
       cursor: zoom-in;
     }
 
+    .proj-card:focus-visible,
+    .featured-card:focus-visible,
+    .nav-link:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+
     .proj-card:hover {
       border-color: var(--border-hover);
       transform: translateY(-4px);
@@ -555,11 +563,11 @@
 
   <nav class="site-nav">
     <a class="nav-brand" href="index.html">Isabelle Wu</a>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">&#9776;</button>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navMenu">&#9776;</button>
     <ul class="nav-menu" id="navMenu">
       <li><a href="index.html" class="nav-link">Home</a></li>
       <li><a href="about.html" class="nav-link">About</a></li>
-      <li><a href="more.html" class="nav-link active">More</a></li>
+      <li><a href="more.html" class="nav-link active" aria-current="page">More</a></li>
       <li><a href="https://drive.google.com/file/d/1rFc9STaBtEEP-4EJWbepG_VdhexT99zh/view?usp=sharing" target="_blank" rel="noopener" class="nav-link">Resume</a></li>
     </ul>
   </nav>
@@ -568,14 +576,14 @@
     <!-- PAGE HEADER -->
     <div class="page-hero">
       <div class="hero-eyebrow">More Work</div>
-      <h1>Selected<br>Works</h1>
-      <p>A collection of web projects, mixed media explorations, charcoal studies, and traditional artworks.</p>
+      <h1>Code &amp;<br>Art</h1>
+      <p>Websites I coded for class, plus the art I make outside of design: mixed media, charcoal, and traditional pieces.</p>
     </div>
 
     <!-- COGS3 WEB PROJECTS -->
     <div class="section-label">
       <div class="section-label-left">
-        <span>COGS3 Projects</span>
+        <span>Class Web Projects · COGS 3</span>
         <div class="section-label-line"></div>
       </div>
     </div>
@@ -583,7 +591,7 @@
     <div class="proj-grid">
       <a class="proj-card" href="Lab03_studyBuddy/WuLab3.html" target="_blank" rel="noopener">
         <div class="proj-preview">
-          <img class="proj-thumb" src="files/studybuddypreview.png" alt="Study Buddy preview" onerror="this.style.display='none'">
+          <img class="proj-thumb" loading="lazy" src="files/studybuddypreview.png" alt="Study Buddy preview" onerror="this.style.display='none'">
           <div class="proj-placeholder placeholder-web"></div>
           <div class="proj-overlay">
             <div class="proj-badge"><span class="proj-dot"></span> View Project</div>
@@ -594,7 +602,7 @@
             <span class="proj-card-title">Study Buddy Website</span>
             <span class="proj-arrow">↗</span>
           </div>
-          <p class="proj-card-desc">A website to pair tutors &amp; learners together.</p>
+          <p class="proj-card-desc">A website that matches tutors with students who need help.</p>
           <div class="proj-tags">
             <span class="proj-tag accent">HTML</span>
             <span class="proj-tag">CSS</span>
@@ -605,7 +613,7 @@
 
       <a class="proj-card" href="Lab06_dice_wedding/weddingPlanner/weddingPlanner_index.html" target="_blank" rel="noopener">
         <div class="proj-preview">
-          <img class="proj-thumb" src="files/weddingplanner.png" alt="Wedding Planner preview" onerror="this.style.display='none'">
+          <img class="proj-thumb" loading="lazy" src="files/weddingplanner.png" alt="Wedding Planner preview" onerror="this.style.display='none'">
           <div class="proj-placeholder placeholder-web"></div>
           <div class="proj-overlay">
             <div class="proj-badge"><span class="proj-dot"></span> View Project</div>
@@ -616,7 +624,7 @@
             <span class="proj-card-title">Wedding Planner Website</span>
             <span class="proj-arrow">↗</span>
           </div>
-          <p class="proj-card-desc">Helping people plan their dream weddings.</p>
+          <p class="proj-card-desc">A website that helps couples plan their wedding.</p>
           <div class="proj-tags">
             <span class="proj-tag accent">JavaScript</span>
             <span class="proj-tag">HTML</span>
@@ -637,7 +645,7 @@
     <div class="proj-grid">
       <div class="proj-card" data-title="Self-Portrait">
         <div class="proj-preview">
-          <img class="proj-thumb" src="files/selfportrait.png" alt="Self-portrait" onerror="this.style.display='none'">
+          <img class="proj-thumb" loading="lazy" src="files/selfportrait.png" alt="Self-portrait" onerror="this.style.display='none'">
           <div class="proj-placeholder placeholder-mixed"></div>
           <div class="proj-overlay">
             <div class="proj-badge"><span class="proj-dot"></span> View</div>
@@ -657,7 +665,7 @@
 
       <div class="proj-card" data-title="Bathroom in 2050" data-award="Scholastic Art Awards · Regional Gold Key (2025)">
         <div class="proj-preview">
-          <img class="proj-thumb" src="files/bathroomin2050.png" alt="Bathroom in 2050" onerror="this.style.display='none'">
+          <img class="proj-thumb" loading="lazy" src="files/bathroomin2050.png" alt="Bathroom in 2050" onerror="this.style.display='none'">
           <div class="proj-placeholder placeholder-mixed"></div>
           <div class="proj-overlay">
             <div class="proj-badge"><span class="proj-dot"></span> View</div>
@@ -679,7 +687,7 @@
 
       <div class="proj-card" data-title="Happy Chinese New Year">
         <div class="proj-preview">
-          <img class="proj-thumb" src="files/HappyChineseNewYear.jpg" alt="Happy Chinese New Year" onerror="this.style.display='none'">
+          <img class="proj-thumb" loading="lazy" src="files/HappyChineseNewYear.jpg" alt="Happy Chinese New Year" onerror="this.style.display='none'">
           <div class="proj-placeholder placeholder-mixed"></div>
           <div class="proj-overlay">
             <div class="proj-badge"><span class="proj-dot"></span> View</div>
@@ -710,7 +718,7 @@
     <div class="proj-grid-3">
       <div class="proj-card" data-title="Tip of the Iceberg" data-award="Scholastic Art Awards · Silver Key (2025)">
         <div class="proj-preview">
-          <img class="proj-thumb" src="files/TipoftheIceberg.jpg" alt="Tip of the Iceberg" onerror="this.style.display='none'">
+          <img class="proj-thumb" loading="lazy" src="files/TipoftheIceberg.jpg" alt="Tip of the Iceberg" onerror="this.style.display='none'">
           <div class="proj-placeholder placeholder-char"></div>
           <div class="proj-overlay">
             <div class="proj-badge"><span class="proj-dot"></span> View</div>
@@ -730,7 +738,7 @@
 
       <div class="proj-card" data-title="Father's Hard Work" data-award="Scholastic Art Awards · Honorable Mention (2025)">
         <div class="proj-preview">
-          <img class="proj-thumb" src="files/portraitofmyfather.jpg" alt="Father's Hard Work" onerror="this.style.display='none'">
+          <img class="proj-thumb" loading="lazy" src="files/portraitofmyfather.jpg" alt="Father's Hard Work" onerror="this.style.display='none'">
           <div class="proj-placeholder placeholder-char"></div>
           <div class="proj-overlay">
             <div class="proj-badge"><span class="proj-dot"></span> View</div>
@@ -751,7 +759,7 @@
 
       <div class="proj-card" data-title="The Swing I Used to Play At" data-award="Scholastic Art Awards · Honorable Mention">
         <div class="proj-preview">
-          <img class="proj-thumb" src="files/TheSwingIUsedtoPlayAt.jpg" alt="The Swing I Used to Play At" onerror="this.style.display='none'">
+          <img class="proj-thumb" loading="lazy" src="files/TheSwingIUsedtoPlayAt.jpg" alt="The Swing I Used to Play At" onerror="this.style.display='none'">
           <div class="proj-placeholder placeholder-char"></div>
           <div class="proj-overlay">
             <div class="proj-badge"><span class="proj-dot"></span> View</div>
@@ -781,7 +789,7 @@
     <div class="proj-grid">
       <div class="proj-card" data-title="Pots &amp; Pans" data-award="Scholastic Art Awards · Silver Key (2024)">
         <div class="proj-preview">
-          <img class="proj-thumb" src="files/Compost.jpg" alt="Pots and Pans" onerror="this.style.display='none'">
+          <img class="proj-thumb" loading="lazy" src="files/Compost.jpg" alt="Pots and Pans" onerror="this.style.display='none'">
           <div class="proj-placeholder placeholder-art"></div>
           <div class="proj-overlay">
             <div class="proj-badge"><span class="proj-dot"></span> View</div>
@@ -801,7 +809,7 @@
 
       <div class="proj-card" data-title="The Girl at the Museum">
         <div class="proj-preview">
-          <img class="proj-thumb" src="files/TheGirlAttheMuseum.jpg" alt="The Girl at the Museum" onerror="this.style.display='none'">
+          <img class="proj-thumb" loading="lazy" src="files/TheGirlAttheMuseum.jpg" alt="The Girl at the Museum" onerror="this.style.display='none'">
           <div class="proj-placeholder placeholder-art"></div>
           <div class="proj-overlay">
             <div class="proj-badge"><span class="proj-dot"></span> View</div>
@@ -842,7 +850,10 @@
     const navToggle = document.getElementById('navToggle');
     const navMenu = document.getElementById('navMenu');
     if (navToggle && navMenu) {
-      navToggle.addEventListener('click', () => navMenu.classList.toggle('open'));
+      navToggle.addEventListener('click', () => {
+        const open = navMenu.classList.toggle('open');
+        navToggle.setAttribute('aria-expanded', String(open));
+      });
     }
 
     const lightbox = document.getElementById('lightbox');
@@ -872,6 +883,11 @@
     }
 
     document.querySelectorAll('div.proj-card').forEach((card) => {
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('role', 'button');
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
+      });
       card.addEventListener('click', () => {
         const img = card.querySelector('.proj-thumb');
         const titleEl = card.querySelector('.proj-card-title');

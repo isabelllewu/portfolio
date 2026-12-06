@@ -435,6 +435,13 @@
       transition: border-color var(--ease), transform var(--ease), box-shadow var(--ease);
     }
 
+    .proj-card:focus-visible,
+    .featured-card:focus-visible,
+    .nav-link:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
     .proj-card:hover {
       border-color: var(--border-hover);
       transform: translateY(-4px);
@@ -628,9 +635,9 @@
 
   <nav class="site-nav">
     <a class="nav-brand" href="index.html">Isabelle Wu</a>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">&#9776;</button>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navMenu">&#9776;</button>
     <ul class="nav-menu" id="navMenu">
-      <li><a href="index.html" class="nav-link active">Home</a></li>
+      <li><a href="index.html" class="nav-link active" aria-current="page">Home</a></li>
       <li><a href="about.html" class="nav-link">About</a></li>
       <li><a href="more.html" class="nav-link">More</a></li>
       <li><a href="https://drive.google.com/file/d/1rFc9STaBtEEP-4EJWbepG_VdhexT99zh/view?usp=sharing" target="_blank" rel="noopener" class="nav-link">Resume</a></li>
@@ -648,7 +655,7 @@
         <div class="hero-content">
           <div class="hero-eyebrow">UI/UX Designer</div>
           <h1>Isabelle<br>Wu</h1>
-          <p class="header">Hi! I'm currently a UC San Diego student studying Human Computer Interaction and Machine Learning! I'm passionate about the intersection of design and technology, trying to create inclusive and unique user experiences!</p>
+          <p class="header">Hi, I'm a Cognitive Science student at UC San Diego, specializing in Machine Learning with a minor in Design. I design websites and apps that are easy to figure out, and I like testing them with real people to see where they get stuck.</p>
           <div class="hero-line"></div>
         </div>
       </div>
@@ -665,7 +672,7 @@
     <div class="featured-wrap">
       <a class="featured-card" href="case-study-visual-sd.html">
         <div class="featured-preview">
-          <img class="proj-thumb" src="files/visual-sd.png" alt="Visual SD preview" onerror="this.style.display='none'">
+          <img class="proj-thumb" src="files/visual-sd.jpg" alt="High-fidelity screens from the Visual SD website redesign" onerror="this.style.display='none'">
           <div class="proj-overlay">
             <div class="proj-badge"><span class="proj-dot"></span> View Case Study</div>
           </div>
@@ -676,7 +683,7 @@
             <div class="featured-kicker">Main Case · Website Redesign</div>
             <h2 class="featured-title">Visual SD</h2>
             <p class="featured-lead">A website redesign for a North Park art studio, built around events and sign-ups.</p>
-            <p class="featured-desc">Visual SD is an art and supply studio in North Park. I redesigned its website from a confusing event board into a simple hub for events, sign-ups and shopping.</p>
+            <p class="featured-desc">The old site was basically a display board of current events, and sign-ups ran through Instagram DMs and Venmo. I interviewed the owner, tested the old site with users, and restructured it so people can find an event and sign up in one place.</p>
           </div>
 
           <div class="featured-meta">
@@ -719,7 +726,7 @@
       <!-- Footprint -->
       <a class="proj-card" href="case-study-footprint.html">
         <div class="proj-preview">
-          <img class="proj-thumb" src="files/footprint.png" alt="Footprint preview" onerror="this.style.display='none'">
+          <img class="proj-thumb" src="files/footprint.png" alt="Screens from the Footprint mobile app prototype" onerror="this.style.display='none'">
           <div class="proj-placeholder placeholder-web"></div>
           <div class="proj-overlay">
             <div class="proj-badge"><span class="proj-dot"></span> View Case Study</div>
@@ -730,7 +737,7 @@
             <span class="proj-card-title">Footprint</span>
             <span class="proj-arrow">↗</span>
           </div>
-          <p class="proj-card-desc">A mobile app prototype focused on promoting climate action.</p>
+          <p class="proj-card-desc">A mobile app prototype that encourages people to take climate action.</p>
           <div class="proj-tags">
             <span class="proj-tag purple">Figma</span>
             <span class="proj-tag">Mobile App</span>
@@ -742,7 +749,7 @@
       <!-- Mylo -->
       <a class="proj-card" href="https://www.figma.com/proto/BqcznQYKyTmj6sSxYizTYq/Mylo?node-id=38-480&t=DTQLNB0XV6osBdUS-1" target="_blank" rel="noopener">
         <div class="proj-preview">
-          <img class="proj-thumb" src="files/mylo.png" alt="Mylo preview" onerror="this.style.display='none'">
+          <img class="proj-thumb" src="files/mylo.png" alt="Screens from the Mylo mobile app" onerror="this.style.display='none'">
           <div class="proj-placeholder placeholder-web"></div>
           <div class="proj-overlay">
             <div class="proj-badge"><span class="proj-dot"></span> Open in Figma</div>
@@ -753,7 +760,7 @@
             <span class="proj-card-title">Mylo</span>
             <span class="proj-arrow">↗</span>
           </div>
-          <p class="proj-card-desc">A mobile app created for the Figma Design-a-thon. Helping people understand neuroplasticity.</p>
+          <p class="proj-card-desc">A mobile app I made for the Figma Design-a-thon that helps people understand neuroplasticity.</p>
           <div class="proj-tags">
             <span class="proj-tag purple">FigJam</span>
             <span class="proj-tag">Mobile</span>
@@ -772,7 +779,10 @@
     const navToggle = document.getElementById('navToggle');
     const navMenu = document.getElementById('navMenu');
     if (navToggle && navMenu) {
-      navToggle.addEventListener('click', () => navMenu.classList.toggle('open'));
+      navToggle.addEventListener('click', () => {
+        const open = navMenu.classList.toggle('open');
+        navToggle.setAttribute('aria-expanded', String(open));
+      });
     }
   </script>
 
