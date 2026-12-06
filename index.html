@@ -514,6 +514,31 @@
       flex-shrink: 0;
     }
 
+    .proj-card-wide {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+    }
+
+    .proj-card-wide:hover { transform: none; }
+
+    .proj-preview-video {
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+
+    .proj-video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .proj-card-wide .proj-card-body {
+      padding: 1.6rem 1.75rem;
+      justify-content: center;
+    }
+
     .proj-card-body {
       padding: 1.1rem 1.25rem 1.25rem;
       display: flex;
@@ -623,6 +648,7 @@
       .featured-body { padding: 1.6rem; }
 
       .proj-grid { grid-template-columns: 1fr; padding: 0 1.5rem 60px; }
+      .proj-card-wide { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 600px) {
@@ -653,9 +679,8 @@
 
       <div class="hero-inner">
         <div class="hero-content">
-          <div class="hero-eyebrow">UI/UX Designer</div>
           <h1>Isabelle<br>Wu</h1>
-          <p class="header">Hi, I'm a Cognitive Science student at UC San Diego, specializing in Machine Learning with a minor in Design. I design websites and apps that are easy to figure out, and I like testing them with real people to see where they get stuck.</p>
+          <p class="header">Hi! I'm a Cognitive Science and Business Economics student at UC San Diego, specializing in Machine Learning and minoring in Design. I enjoy designing websites and apps that make it easier for people to go about their day-to-day lives.</p>
           <div class="hero-line"></div>
         </div>
       </div>
@@ -680,33 +705,27 @@
 
         <div class="featured-body">
           <div>
-            <div class="featured-kicker">Main Case · Website Redesign</div>
+            <div class="featured-kicker">Client Project · Website Redesign</div>
             <h2 class="featured-title">Visual SD</h2>
-            <p class="featured-lead">A website redesign for a North Park art studio, built around events and sign-ups.</p>
-            <p class="featured-desc">The old site was basically a display board of current events, and sign-ups ran through Instagram DMs and Venmo. I interviewed the owner, tested the old site with users, and restructured it so people can find an event and sign up in one place.</p>
+            <p class="featured-lead">Redesigned a local art studio's website so people can find an event and sign up in one place, instead of through Instagram DMs and Venmo.</p>
           </div>
 
           <div class="featured-meta">
-            <div>
-              <div class="featured-meta-label">Client</div>
-              <div class="featured-meta-value">Visual SD (Jason Gould)</div>
-            </div>
             <div>
               <div class="featured-meta-label">Role</div>
               <div class="featured-meta-value">UI/UX Designer</div>
             </div>
             <div>
-              <div class="featured-meta-label">Focus</div>
-              <div class="featured-meta-value">Research, IA, Hi-Fi</div>
+              <div class="featured-meta-label">Client</div>
+              <div class="featured-meta-value">Visual SD</div>
+            </div>
+            <div>
+              <div class="featured-meta-label">Scope</div>
+              <div class="featured-meta-value">Research → Hi-Fi</div>
             </div>
           </div>
 
           <div class="featured-footer">
-            <div class="proj-tags" style="margin-top:0; padding-top:0;">
-              <span class="proj-tag purple">Figma</span>
-              <span class="proj-tag">Web Design</span>
-              <span class="proj-tag">UX Research</span>
-            </div>
             <span class="featured-cta">Read Case Study ↗</span>
           </div>
         </div>
@@ -724,12 +743,12 @@
 
     <div class="proj-grid">
       <!-- Footprint -->
-      <a class="proj-card" href="case-study-footprint.html">
+      <a class="proj-card" href="https://www.figma.com/proto/SqDVxi3HbZe7OIzHzsOuyS/Syn1-Final-Project?node-id=168-413&amp;p=f&amp;t=o5tGZhKzJGlKgBuu-0&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=40%3A1382&amp;starting-point-node-id=153%3A2722&amp;fuid=1578226539909033937" target="_blank" rel="noopener">
         <div class="proj-preview">
           <img class="proj-thumb" src="files/footprint.png" alt="Screens from the Footprint mobile app prototype" onerror="this.style.display='none'">
           <div class="proj-placeholder placeholder-web"></div>
           <div class="proj-overlay">
-            <div class="proj-badge"><span class="proj-dot"></span> View Case Study</div>
+            <div class="proj-badge"><span class="proj-dot"></span> Open in Figma</div>
           </div>
         </div>
         <div class="proj-card-body">
@@ -768,6 +787,27 @@
           </div>
         </div>
       </a>
+
+      <!-- Evershade (COSMOS 2024) -->
+      <div class="proj-card proj-card-wide">
+        <div class="proj-preview proj-preview-video">
+          <video class="proj-video" controls preload="metadata" playsinline poster="files/evershade-poster.jpg">
+            <source src="files/evershade.mp4" type="video/mp4">
+            Your browser can't play this video. <a href="files/evershade.mp4">Download it here.</a>
+          </video>
+        </div>
+        <div class="proj-card-body">
+          <div class="proj-card-top">
+            <span class="proj-card-title">Evershade</span>
+          </div>
+          <p class="proj-card-desc">A 2D pixel-art adventure game I created in Unity at the 2024 COSMOS program. Players explore a graveyard and collect keys by winning three mini-games. I built it with one teammate and worked on every part of it.</p>
+          <div class="proj-tags">
+            <span class="proj-tag accent">Unity</span>
+            <span class="proj-tag">C#</span>
+            <span class="proj-tag">Game Dev</span>
+          </div>
+        </div>
+      </div>
     </div>
   </main>
 
